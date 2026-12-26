@@ -9,8 +9,11 @@
 	convertWarningsToExceptions="true"
 	verbose="true">
 	<testsuites>
-		<testsuite name="Extension Test Suite">
+		<testsuite name="integration">
 			<directory suffix="_test.php">./tests/integration</directory>
+		</testsuite>
+		<testsuite name="functional">
+			<directory suffix="_test.php">./tests/functional</directory>
 		</testsuite>
 	</testsuites>
 </phpunit>

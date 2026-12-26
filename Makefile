@@ -1,6 +1,6 @@
 DC = docker compose run --rm -T --user $(shell id -u):$(shell id -g) php
 
-.PHONY: install update hooks test stan cs cs-fix rector rector-fix deptrac infection quality integration zip shell
+.PHONY: install update hooks test stan cs cs-fix rector rector-fix deptrac infection quality integration functional zip shell
 
 install: hooks
 	docker compose build
@@ -16,7 +16,10 @@ test stan cs cs-fix rector rector-fix deptrac infection quality:
 	$(DC) composer $@
 
 integration:
-	$(DC) sh -c 'sh dev/setup_phpbb.sh && sh dev/test_integration.sh'
+	$(DC) sh -c 'sh dev/setup_phpbb.sh && sh dev/test_integration.sh integration'
+
+functional:
+	$(DC) sh -c 'sh dev/setup_phpbb.sh && sh dev/test_integration.sh functional'
 
 zip:
 	$(DC) sh dev/build_zip.sh

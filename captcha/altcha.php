@@ -201,6 +201,8 @@ class altcha extends captcha_abstract
 	private function widget_strings(): string
 	{
 		$strings = array_map($this->language->lang(...), self::WIDGET_STRINGS);
+		$link = sprintf('<a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="%s">ALTCHA</a>', htmlspecialchars($strings['ariaLinkLabel']));
+		$strings['footer'] = $this->language->lang('ALTCHA_FOOTER', $link);
 
 		return json_encode($strings, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
 	}

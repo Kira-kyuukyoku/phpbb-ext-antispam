@@ -10,14 +10,7 @@ abstract class extension_database_test_case extends \phpbb_database_test_case
 	public static function setUpBeforeClass(): void
 	{
 		parent::setUpBeforeClass();
-		// Not vendor/autoload.php: the development vendor directory has another PHPUnit, which would replace phpBB's.
-		spl_autoload_register(static function (string $class) {
-			$file = __DIR__ . '/../../vendor/altcha-org/altcha/src/' . str_replace('\\', '/', substr($class, strlen('AltchaOrg\\Altcha\\'))) . '.php';
-			if (strpos($class, 'AltchaOrg\\Altcha\\') === 0 && is_file($file))
-			{
-				require $file;
-			}
-		});
+		require_once __DIR__ . '/../../vendor/autoload.php';
 	}
 
 	protected static function setup_extensions()

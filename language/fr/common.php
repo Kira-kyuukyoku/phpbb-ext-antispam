@@ -22,6 +22,7 @@ $lang = array_merge($lang, [
 	'ALTCHA_LABEL' => 'Je ne suis pas un robot',
 	'ALTCHA_HONEYPOT_LABEL' => 'Laissez ce champ vide',
 	'ALTCHA_NOSCRIPT' => 'Activez JavaScript dans votre navigateur pour passer la vérification anti-spam.',
+	'ALTCHA_FOOTER' => 'Protégé par %s',
 	'ALTCHA_LINK_LABEL' => 'ALTCHA (site officiel, s’ouvre dans un nouvel onglet)',
 	'ALTCHA_LOADING' => 'Chargement…',
 	'ALTCHA_REQUIRED' => 'Veuillez passer la vérification anti-spam.',
