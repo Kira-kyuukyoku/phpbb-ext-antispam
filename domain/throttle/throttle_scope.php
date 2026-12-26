@@ -9,8 +9,10 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\domain\challenge;
+namespace kirakyuukyoku\altcha\domain\throttle;
 
-final class invalid_lifetime extends \InvalidArgumentException
+enum throttle_scope: string
 {
+	case Submission = 'submission';
+	case Challenge = 'challenge';
 }

@@ -11,6 +11,10 @@ declare(strict_types=1);
 
 namespace kirakyuukyoku\altcha\domain\challenge;
 
+use kirakyuukyoku\altcha\domain\setting\bounded;
+use kirakyuukyoku\altcha\domain\setting\invalid_setting;
+use kirakyuukyoku\altcha\domain\setting\setting_name;
+
 final readonly class lifetime
 {
 	public const int MIN_SECONDS = 60;
@@ -20,15 +24,10 @@ final readonly class lifetime
 	{
 	}
 
-	/** @throws invalid_lifetime */
+	/** @throws invalid_setting */
 	public static function from_seconds(int $seconds): self
 	{
-		if ($seconds < self::MIN_SECONDS || $seconds > self::MAX_SECONDS)
-		{
-			throw new invalid_lifetime(sprintf('A challenge must last %d to %d seconds.', self::MIN_SECONDS, self::MAX_SECONDS));
-		}
-
-		return new self($seconds);
+		return new self(bounded::between($seconds, self::MIN_SECONDS, self::MAX_SECONDS, setting_name::Lifetime));
 	}
 
 	public function ends_at(int $start): int
