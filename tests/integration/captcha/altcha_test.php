@@ -4,6 +4,7 @@ namespace kirakyuukyoku\altcha\tests\integration\captcha;
 
 use kirakyuukyoku\altcha\application\guard_submission;
 use kirakyuukyoku\altcha\captcha\altcha;
+use kirakyuukyoku\altcha\captcha\challenge_response;
 use kirakyuukyoku\altcha\captcha\settings_page;
 use kirakyuukyoku\altcha\domain\challenge\secret_key;
 use kirakyuukyoku\altcha\domain\setting\protection_settings;
@@ -89,13 +90,13 @@ class altcha_test extends extension_database_test_case
 
 		$issued_at = form_token::issued_at($this->assigned['ALTCHA_TOKEN'], secret_key::from_string(self::KEY), self::SESSION);
 		$this->assertEqualsWithDelta(time(), $issued_at, 5);
-		$this->assertSame('/altcha/challenge', $this->assigned['U_ALTCHA_CHALLENGE']);
+		$this->assertStringContainsString('ucp.php?mode=confirm&amp;confirm_id=' . $this->assigned['CONFIRM_ID'] . '&amp;type=1', $this->assigned['U_ALTCHA_CHALLENGE']);
 		$this->assertTrue($this->assigned['S_CONFIRM_CODE']);
 	}
 
 	private function captcha(verdict $verdict, array $post = [], int $type = CONFIRM_REG): altcha
 	{
-		global $config, $db, $phpbb_root_path, $phpEx, $request, $user;
+		global $config, $db, $phpbb_dispatcher, $phpbb_root_path, $phpEx, $request, $user;
 
 		$check = new class($verdict, $this->submissions) implements submission_check
 		{
@@ -117,6 +118,7 @@ class altcha_test extends extension_database_test_case
 		};
 
 		$db = $this->db;
+		$phpbb_dispatcher = new \phpbb_mock_event_dispatcher();
 		$request = new \phpbb_mock_request([], $post);
 		$config = new \phpbb\config\config([
 			'kk_altcha_key' => self::KEY,
@@ -140,11 +142,9 @@ class altcha_test extends extension_database_test_case
 		$template->method('assign_vars')->willReturnCallback(function (array $variables) {
 			$this->assigned = $variables + $this->assigned;
 		});
-		$helper = $this->createMock('\phpbb\controller\helper');
-		$helper->method('route')->with('kirakyuukyoku_altcha_challenge')->willReturn('/altcha/challenge');
 		$settings_store = new config_settings_store($config);
 
-		$captcha = new altcha(new guard_submission([$check], $settings_store), $settings_store, $request, $user, $template, english::language(), $helper, $this->createMock(settings_page::class));
+		$captcha = new altcha(new guard_submission([$check], $settings_store), $settings_store, $request, $user, $template, english::language(), $this->createMock(challenge_response::class), $this->createMock(settings_page::class), $phpbb_root_path, $phpEx);
 		$captcha->init($type);
 
 		return $captcha;

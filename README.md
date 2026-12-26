@@ -12,7 +12,8 @@ This is an independent extension, not affiliated with ALTCHA or phpBB.
 | Trap field, invisible to visitors | Same forms | On |
 | Minimum time to fill in the form | Registration | 3 seconds |
 | Disposable e-mail addresses refused (12,700 domains, shipped with the extension) | Registration | On |
-| Limit per IP address | Same forms, and requests for a calculation | 10 attempts, 5 regained per minute |
+| Limit per IP address | Same forms | 10 attempts, 5 regained per minute |
+| Fixed limit on requests for a calculation | Same forms | 10 per minute and per IP address |
 
 It stops automated registrations. It does not stop a human paid to post spam: combine it with phpBB's own settings (see below).
 
@@ -29,14 +30,12 @@ It stops automated registrations. It does not stop a human paid to post spam: co
 3. *General → Spambot countermeasures*: select **ALTCHA**, submit. **Configure** opens its settings.
 4. Open the registration form in a private window and check that the box gets ticked.
 
-If you enable the extension from the command line, purge the cache afterwards.
-
 Disabling the extension selects phpBB's image captcha again, so that registration keeps working. *Delete data* removes its tables and settings.
 
 ### Recommended phpBB settings
 
 - *User registration settings*: account activation by e-mail; new member post limit of 1, so that the first message waits for a moderator.
-- If your board is behind a proxy or a CDN, make sure PHP receives the visitor's address. Private addresses are never limited, because every visitor would share the same quota.
+- If your board is behind a proxy or a CDN, make sure PHP receives the visitor's address. Otherwise every visitor shares the proxy's quota, and one bot can block registration for all of them. Only private addresses (`10.x`, `192.168.x`…) are exempt from the limit.
 
 ### Content security policy
 
@@ -49,6 +48,7 @@ IP addresses are stored only as a fingerprint signed with the board's secret key
 ## Known limits
 
 - A visitor whose clock is wrong by more than the validity of a calculation sees it expire at once.
+- After a refused login, phpBB only says that the captcha is required: it does not display the reason given by a captcha, such as too many attempts.
 - The disposable address check applies to registration, not to a later change of address in the profile.
 
 ## Development
@@ -64,7 +64,7 @@ make infection    # mutation testing
 make epv          # builds the archive and runs phpBB's pre-validator
 ```
 
-`domain/` holds the rules and depends on nothing. `application/` holds the use cases. `infrastructure/` implements the domain's interfaces with phpBB and the ALTCHA library. `captcha/`, `controller/`, `cron/`, `event/` and `migrations/` are what phpBB calls. Deptrac enforces these directions.
+`domain/` holds the rules and depends on nothing. `application/` holds the use cases. `infrastructure/` implements the domain's interfaces with phpBB and the ALTCHA library. `captcha/`, `cron/`, `event/` and `migrations/` are what phpBB calls. Deptrac enforces these directions.
 
 `sh dev/update_widget.sh <version>` updates the widget, `sh dev/update_disposable_domains.sh` the list of domains.
 

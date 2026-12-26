@@ -1,6 +1,6 @@
 deptrac:
     cache_file: .cache/deptrac.cache
-    paths: [./domain, ./application, ./infrastructure, ./captcha, ./controller, ./cron, ./event, ./migrations]
+    paths: [./domain, ./application, ./infrastructure, ./captcha, ./cron, ./event, ./migrations]
     layers:
         - name: Domain
           collectors: [{ type: directory, value: '/domain/.*' }]
@@ -9,7 +9,7 @@ deptrac:
         - name: Infrastructure
           collectors: [{ type: directory, value: '/infrastructure/.*' }]
         - name: Entrypoint
-          collectors: [{ type: directory, value: '/(captcha|controller|cron|event|migrations)/.*' }]
+          collectors: [{ type: directory, value: '/(captcha|cron|event|migrations)/.*' }]
         - name: Phpbb
           collectors: [{ type: classLike, value: '^(phpbb|Symfony)\\.*' }]
         - name: AltchaLibrary

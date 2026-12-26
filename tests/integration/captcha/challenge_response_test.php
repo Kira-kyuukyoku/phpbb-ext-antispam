@@ -1,20 +1,20 @@
 <?php
 
-namespace kirakyuukyoku\altcha\tests\integration\controller;
+namespace kirakyuukyoku\altcha\tests\integration\captcha;
 
 use kirakyuukyoku\altcha\application\issue_challenge;
-use kirakyuukyoku\altcha\controller\challenge_controller;
+use kirakyuukyoku\altcha\captcha\challenge_response;
 use kirakyuukyoku\altcha\domain\throttle\throttle;
 use kirakyuukyoku\altcha\infrastructure\altcha\pbkdf2_proof_of_work;
 use kirakyuukyoku\altcha\infrastructure\config\config_settings_store;
 use kirakyuukyoku\altcha\infrastructure\database\bucket_table;
 use kirakyuukyoku\altcha\tests\integration\extension_database_test_case;
 
-class challenge_controller_test extends extension_database_test_case
+class challenge_response_test extends extension_database_test_case
 {
 	public function test_the_challenge_is_fresh_json()
 	{
-		$response = $this->controller()->handle();
+		$response = $this->response()->create();
 
 		$this->assertSame(200, $response->getStatusCode());
 		$this->assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
@@ -27,13 +27,13 @@ class challenge_controller_test extends extension_database_test_case
 	{
 		for ($i = 0; $i < 10; $i++)
 		{
-			$this->assertSame(200, $this->controller()->handle()->getStatusCode());
+			$this->assertSame(200, $this->response()->create()->getStatusCode());
 		}
 
-		$this->assertSame(429, $this->controller()->handle()->getStatusCode());
+		$this->assertSame(429, $this->response()->create()->getStatusCode());
 	}
 
-	private function controller(): challenge_controller
+	private function response(): challenge_response
 	{
 		$user = $this->createMock('\phpbb\user');
 		$user->ip = '8.8.8.8';
@@ -48,6 +48,6 @@ class challenge_controller_test extends extension_database_test_case
 		]));
 		$throttle = new throttle(new bucket_table($this->db, 'phpbb_kk_altcha_bucket'));
 
-		return new challenge_controller(new issue_challenge(new pbkdf2_proof_of_work(), $throttle, $settings_store), $user);
+		return new challenge_response(new issue_challenge(new pbkdf2_proof_of_work(), $throttle, $settings_store), $user);
 	}
 }

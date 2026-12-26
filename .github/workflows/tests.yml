@@ -22,12 +22,38 @@ jobs:
       - run: sh dev/setup_phpbb.sh
       - run: composer quality
 
+  # Not phpBB's reusable workflow: it installs this extension's PHPUnit over phpBB's own, which is older.
   phpbb:
-    name: phpBB
-    uses: phpbb-extensions/test-framework/.github/workflows/tests.yml@3.3.x
-    with:
-      EXTNAME: kirakyuukyoku/altcha
-      PRIMARY_PHP_VERSION: '8.4'
-      PHP_VERSION_MATRIX: '["8.4", "8.5"]'
-      RUN_COMPOSER_INSTALL: 1
-      RUN_WINDOWS_JOBS: 0
+    name: phpBB on ${{ matrix.database }}, PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { database: sqlite, php: '8.4' }
+          - { database: mariadb, php: '8.4', dbms: 'phpbb\db\driver\mysqli', port: 3306, user: root }
+          - { database: postgres, php: '8.4', dbms: 'phpbb\db\driver\postgres', port: 5432, user: postgres }
+          - { database: sqlite, php: '8.5' }
+    env:
+      PHPBB_TEST_DBMS: ${{ matrix.dbms }}
+      PHPBB_TEST_DBHOST: ${{ matrix.dbms && '127.0.0.1' }}
+      PHPBB_TEST_DBPORT: ${{ matrix.port }}
+      PHPBB_TEST_DBNAME: ${{ matrix.dbms && 'phpbb_tests' }}
+      PHPBB_TEST_DBUSER: ${{ matrix.user }}
+      PHPBB_TEST_DBPASSWD: ${{ matrix.dbms && 'altcha' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli, pdo_mysql, pgsql, pdo_pgsql, sqlite3, pdo_sqlite, zip
+          coverage: none
+      - if: matrix.database == 'mariadb'
+        run: docker run -d -p 3306:3306 -e MARIADB_ROOT_PASSWORD=altcha -e MARIADB_DATABASE=phpbb_tests --health-cmd 'healthcheck.sh --connect --innodb_initialized' --health-interval 2s --name database mariadb:10.11
+      - if: matrix.database == 'postgres'
+        run: docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=altcha -e POSTGRES_DB=phpbb_tests --health-cmd 'pg_isready -h 127.0.0.1' --health-interval 2s --name database postgres:17
+      - if: matrix.dbms
+        run: timeout 60 sh -c 'until [ "$(docker inspect -f "{{.State.Health.Status}}" database)" = healthy ]; do sleep 1; done'
+      - run: sh dev/setup_phpbb.sh
+      - run: sh dev/test_integration.sh integration
+      - run: sh dev/test_integration.sh functional

@@ -20,7 +20,6 @@ use kirakyuukyoku\altcha\domain\submission\submission;
 use kirakyuukyoku\altcha\domain\submission\verdict;
 use kirakyuukyoku\altcha\domain\throttle\client_address;
 use phpbb\captcha\plugins\captcha_abstract;
-use phpbb\controller\helper;
 use phpbb\language\language;
 use phpbb\request\request_interface;
 use phpbb\template\template;
@@ -52,8 +51,10 @@ class altcha extends captcha_abstract
 		private readonly user $user,
 		private readonly template $template,
 		private readonly language $language,
-		private readonly helper $helper,
+		private readonly challenge_response $challenge_response,
 		private readonly settings_page $settings_page,
+		private readonly string $root_path,
+		private readonly string $php_ext,
 	)
 	{
 	}
@@ -124,7 +125,7 @@ class altcha extends captcha_abstract
 			'CONFIRM_ID' => $this->confirm_id,
 			'S_CONFIRM_CODE' => true,
 			'S_TYPE' => $this->type,
-			'U_ALTCHA_CHALLENGE' => $this->helper->route('kirakyuukyoku_altcha_challenge'),
+			'U_ALTCHA_CHALLENGE' => $this->challenge_url(),
 		]);
 
 		return '@kirakyuukyoku_altcha/captcha_altcha.html';
@@ -152,12 +153,13 @@ class altcha extends captcha_abstract
 	}
 
 	/**
-	 * There is no image to generate.
+	 * Called by ucp.php?mode=confirm, where phpBB's captchas send their image: ALTCHA sends its challenge.
 	 *
 	 * @return void
 	 */
 	public function execute()
 	{
+		$this->challenge_response->create()->send();
 	}
 
 	/**
@@ -167,6 +169,14 @@ class altcha extends captcha_abstract
 	 */
 	public function execute_demo()
 	{
+	}
+
+	/** Not a route: app.php is closed while the board is disabled, and administrators must still log in. */
+	private function challenge_url(): string
+	{
+		$parameters = 'mode=confirm&amp;confirm_id=' . $this->confirm_id . '&amp;type=' . $this->type;
+
+		return append_sid($this->root_path . 'ucp.' . $this->php_ext, $parameters);
 	}
 
 	private function submission(): submission

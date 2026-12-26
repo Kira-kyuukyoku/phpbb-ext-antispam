@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\controller;
+namespace kirakyuukyoku\altcha\captcha;
 
 use kirakyuukyoku\altcha\application\challenge_limit_reached;
 use kirakyuukyoku\altcha\application\issue_challenge;
@@ -18,7 +18,7 @@ use phpbb\user;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
-class challenge_controller
+class challenge_response
 {
 	private const array NOT_CACHED = ['Cache-Control' => 'no-store, private'];
 
@@ -26,7 +26,7 @@ class challenge_controller
 	{
 	}
 
-	public function handle(): JsonResponse
+	public function create(): JsonResponse
 	{
 		try
 		{

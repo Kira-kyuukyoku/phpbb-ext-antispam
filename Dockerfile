@@ -1,7 +1,7 @@
 FROM php:8.4-cli
 
-RUN apt-get update && apt-get install -y --no-install-recommends git unzip zip libzip-dev \
-    && docker-php-ext-install zip \
+RUN apt-get update && apt-get install -y --no-install-recommends git unzip zip libzip-dev libpq-dev \
+    && docker-php-ext-install zip mysqli pdo_mysql pgsql pdo_pgsql \
     && pecl install pcov && docker-php-ext-enable pcov \
     && rm -rf /var/lib/apt/lists/*
 

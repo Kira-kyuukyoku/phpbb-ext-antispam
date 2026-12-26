@@ -11,8 +11,10 @@ services:
             - '@user'
             - '@template'
             - '@language'
-            - '@controller.helper'
+            - '@kirakyuukyoku.altcha.challenge_response'
             - '@kirakyuukyoku.altcha.settings_page'
+            - '%core.root_path%'
+            - '%core.php_ext%'
         calls:
             - [set_name, [kirakyuukyoku.altcha.captcha]]
         tags:
@@ -34,8 +36,8 @@ services:
         arguments:
             - '@request'
 
-    kirakyuukyoku.altcha.challenge_controller:
-        class: kirakyuukyoku\altcha\controller\challenge_controller
+    kirakyuukyoku.altcha.challenge_response:
+        class: kirakyuukyoku\altcha\captcha\challenge_response
         arguments:
             - '@kirakyuukyoku.altcha.issue_challenge'
             - '@user'
@@ -44,6 +46,17 @@ services:
         class: kirakyuukyoku\altcha\event\registration_listener
         arguments:
             - '@kirakyuukyoku.altcha.screen_registration_email'
+            - '@language'
+        tags:
+            - { name: event.listener }
+
+    kirakyuukyoku.altcha.single_use_listener:
+        class: kirakyuukyoku\altcha\event\single_use_listener
+        arguments:
+            - '@kirakyuukyoku.altcha.solved_captcha_store'
+            - '@config'
+            - '@request'
+            - '@user'
             - '@language'
         tags:
             - { name: event.listener }
@@ -151,3 +164,9 @@ services:
         arguments:
             - '@dbal.conn'
             - '%core.table_prefix%kk_altcha_bucket'
+
+    kirakyuukyoku.altcha.solved_captcha_store:
+        class: kirakyuukyoku\altcha\infrastructure\database\confirm_table
+        arguments:
+            - '@dbal.conn'
+            - '%tables.confirm%'

@@ -5,6 +5,7 @@ DC = docker compose run --rm -T --user $(shell id -u):$(shell id -g) php
 install: hooks
 	docker compose build
 	$(DC) composer install
+	$(DC) sh dev/setup_phpbb.sh
 
 update:
 	$(DC) composer update

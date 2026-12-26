@@ -36,5 +36,6 @@ $lang = array_merge($lang, [
 	'ALTCHA_TOO_FAST' => 'The form was submitted too quickly. Please wait a few seconds and submit it again.',
 	'ALTCHA_THROTTLED' => 'Too many attempts from your connection. Please wait a minute and try again.',
 	'ALTCHA_PROOF_REFUSED' => 'The anti-spam check failed or has expired. Please submit the form again.',
+	'ALTCHA_ALREADY_USED' => 'This form has already been sent. Please open it again to send another one.',
 	'ALTCHA_DISPOSABLE_EMAIL' => 'Addresses from disposable e-mail services are not accepted. Please use a lasting address.',
 ]);

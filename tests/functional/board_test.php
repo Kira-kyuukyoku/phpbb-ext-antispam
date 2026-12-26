@@ -2,6 +2,13 @@
 
 namespace kirakyuukyoku\altcha\tests\functional;
 
+use AltchaOrg\Altcha\Algorithm\Pbkdf2;
+use AltchaOrg\Altcha\Altcha;
+use AltchaOrg\Altcha\Challenge;
+use AltchaOrg\Altcha\ChallengeParameters;
+use AltchaOrg\Altcha\Payload;
+use AltchaOrg\Altcha\SolveChallengeOptions;
+
 /** @group functional */
 class board_test extends \phpbb_functional_test_case
 {
@@ -10,6 +17,12 @@ class board_test extends \phpbb_functional_test_case
 	protected static function setup_extensions()
 	{
 		return ['kirakyuukyoku/altcha'];
+	}
+
+	public static function setUpBeforeClass(): void
+	{
+		parent::setUpBeforeClass();
+		require_once __DIR__ . '/../../vendor/autoload.php';
 	}
 
 	protected function setUp(): void
@@ -65,8 +78,48 @@ class board_test extends \phpbb_functional_test_case
 
 		$this->assertSame('en-gb', $widget->attr('language'));
 		$this->assertSame('I’m not a robot', json_decode($widget->attr('data-strings'), true)['label']);
-		self::request('GET', ltrim($widget->attr('challenge'), '/'), [], false);
-		$this->assertSame('PBKDF2/SHA-256', json_decode(self::get_content(), true)['parameters']['algorithm']);
+		$this->assertSame('PBKDF2/SHA-256', $this->challenge_of($widget)['parameters']['algorithm']);
+	}
+
+	/** @depends test_the_administrator_can_select_altcha */
+	public function test_an_administrator_can_still_log_in_while_the_board_is_disabled()
+	{
+		$this->set_config('board_disable', '1');
+		$this->set_config('ip_login_limit_max', '1');
+		$this->logout_if_needed();
+		$form = self::request('GET', 'ucp.php?mode=login')->selectButton('login')->form();
+		sleep(1);
+		$crawler = self::submit($form, ['username' => 'admin', 'password' => 'wrong']);
+		$form = $crawler->selectButton('login')->form();
+		sleep(1);
+		$crawler = self::submit($form, ['username' => 'admin', 'password' => 'wrong']);
+
+		$challenge = $this->challenge_of($crawler->filter('altcha-widget'));
+
+		$this->set_config('board_disable', '0');
+		$this->set_config('ip_login_limit_max', '50');
+		$this->get_db()->sql_query('DELETE FROM phpbb_login_attempts');
+		$this->assertArrayHasKey('signature', $challenge);
+	}
+
+	/** @depends test_the_administrator_can_select_altcha */
+	public function test_one_proof_creates_one_account_even_with_simultaneous_requests()
+	{
+		$this->set_config('kk_altcha_complexity', 'low');
+		$crawler = $this->registration_page();
+		$payload = $this->solve($this->challenge_of($crawler->filter('altcha-widget')));
+		sleep(4);
+		$form = $crawler->selectButton('submit')->form();
+		$fields = ['username' => 'racer0', 'email' => 'racer0@example.com', 'new_password' => 'racerracer', 'password_confirm' => 'different', 'altcha_payload' => $payload];
+		$crawler = self::request('POST', substr($form->getUri(), strlen(self::$root_url)), $fields + $form->getPhpValues());
+		$this->assertCount(0, $crawler->filter('altcha-widget'), 'The captcha should be solved.');
+		sleep(1);
+
+		$this->submit_together($crawler->selectButton('submit')->form(), 8);
+
+		$result = $this->get_db()->sql_query("SELECT COUNT(*) AS total FROM phpbb_users WHERE username LIKE 'racer%'");
+		$this->assertSame(1, (int) $this->get_db()->sql_fetchfield('total'));
+		$this->get_db()->sql_freeresult($result);
 	}
 
 	/** @depends test_the_administrator_can_select_altcha */
@@ -99,6 +152,58 @@ class board_test extends \phpbb_functional_test_case
 		$tools = (new \phpbb\db\tools\factory())->get($this->get_db());
 		$this->assertFalse($tools->sql_table_exists('phpbb_kk_altcha_used'));
 		$this->assertFalse($tools->sql_table_exists('phpbb_kk_altcha_bucket'));
+	}
+
+	private function challenge_of($widget): array
+	{
+		self::request('GET', ltrim($widget->attr('challenge'), './'), [], false);
+
+		return json_decode(self::get_content(), true) ?? ['not JSON' => substr(strip_tags(self::get_content()), 0, 200)];
+	}
+
+	private function solve(array $challenge): string
+	{
+		$challenge = new Challenge(ChallengeParameters::fromArray($challenge['parameters']), $challenge['signature']);
+		$solution = (new Altcha())->solveChallenge(new SolveChallengeOptions(algorithm: new Pbkdf2(), challenge: $challenge));
+
+		return (new Payload($challenge, $solution))->toBase64();
+	}
+
+	private function submit_together($form, int $times): void
+	{
+		$cookies = [];
+		foreach (self::$cookieJar->allRawValues(self::$root_url) as $name => $value)
+		{
+			$cookies[] = $name . '=' . $value;
+		}
+
+		$multi = curl_multi_init();
+		$requests = [];
+		for ($i = 1; $i <= $times; $i++)
+		{
+			$fields = ['username' => 'racer' . $i, 'email' => "racer$i@example.com", 'new_password' => 'racerracer', 'password_confirm' => 'racerracer', 'submit' => 'Submit'];
+			$requests[$i] = curl_init($form->getUri());
+			curl_setopt_array($requests[$i], [
+				CURLOPT_RETURNTRANSFER => true,
+				CURLOPT_COOKIE => implode('; ', $cookies),
+				CURLOPT_USERAGENT => self::$client->getServerParameter('HTTP_USER_AGENT', 'Symfony BrowserKit'),
+				CURLOPT_POSTFIELDS => http_build_query($fields + $form->getPhpValues()),
+			]);
+			curl_multi_add_handle($multi, $requests[$i]);
+		}
+		do
+		{
+			curl_multi_exec($multi, $running);
+			curl_multi_select($multi, 0.1);
+		}
+		while ($running);
+	}
+
+	private function set_config(string $name, string $value): void
+	{
+		$db = $this->get_db();
+		$db->sql_query("UPDATE phpbb_config SET config_value = '" . $db->sql_escape($value) . "' WHERE config_name = '" . $db->sql_escape($name) . "'");
+		$this->purge_cache();
 	}
 
 	private function captcha_page()
