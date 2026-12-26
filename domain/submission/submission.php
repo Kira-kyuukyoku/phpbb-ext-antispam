@@ -20,6 +20,7 @@ final readonly class submission
 		public client_address $client,
 		public string $honeypot,
 		public string $token,
+		public string $session_id,
 		public string $payload,
 		public int $received_at,
 	)

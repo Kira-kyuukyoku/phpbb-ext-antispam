@@ -15,6 +15,9 @@ use kirakyuukyoku\altcha\domain\challenge\secret_key;
 
 final readonly class throttle
 {
+	/** Losing the race this many times in a row means a flood, not a coincidence. */
+	private const int ATTEMPTS = 3;
+
 	public function __construct(private bucket_store $store)
 	{
 	}
@@ -27,10 +30,20 @@ final readonly class throttle
 		}
 
 		$fingerprint = $client->fingerprint($key, $scope);
-		$bucket = $this->store->load($fingerprint, $quota, $now)->refill($quota, $now);
-		$allowed = !$bucket->is_empty();
-		$this->store->save($fingerprint, $allowed ? $bucket->take() : $bucket);
+		for ($i = 0; $i < self::ATTEMPTS; $i++)
+		{
+			$current = $this->store->load($fingerprint, $quota, $now);
+			$refilled = $current->refill($quota, $now);
+			if ($refilled->is_empty())
+			{
+				return false;
+			}
+			if ($this->store->replace($fingerprint, $current, $refilled->take()))
+			{
+				return true;
+			}
+		}
 
-		return $allowed;
+		return false;
 	}
 }

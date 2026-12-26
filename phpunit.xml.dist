@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Run by phpBB's extension test framework, with phpBB's own PHPUnit. See phpunit.unit.xml for the other tests. -->
+<phpunit backupGlobals="true"
+	backupStaticAttributes="false"
+	bootstrap="../../../../tests/bootstrap.php"
+	colors="true"
+	convertErrorsToExceptions="true"
+	convertNoticesToExceptions="true"
+	convertWarningsToExceptions="true"
+	verbose="true">
+	<testsuites>
+		<testsuite name="Extension Test Suite">
+			<directory suffix="_test.php">./tests/integration</directory>
+		</testsuite>
+	</testsuites>
+</phpunit>

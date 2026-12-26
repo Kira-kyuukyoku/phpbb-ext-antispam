@@ -13,21 +13,21 @@ namespace kirakyuukyoku\altcha\domain\submission;
 
 use kirakyuukyoku\altcha\domain\challenge\secret_key;
 
-/** Tells when a form was displayed. Signed, so that a script cannot backdate it. */
+/** Tells when a form was displayed. Signed for one session: a script can neither backdate it nor share it. */
 final class form_token
 {
 	private const string SEPARATOR = '.';
 
-	public static function issue(secret_key $key, int $now): string
+	public static function issue(secret_key $key, string $session_id, int $now): string
 	{
-		return $now . self::SEPARATOR . self::signature($key, (string) $now);
+		return $now . self::SEPARATOR . self::signature($key, $session_id, (string) $now);
 	}
 
 	/** @throws invalid_token */
-	public static function issued_at(string $token, secret_key $key): int
+	public static function issued_at(string $token, secret_key $key, string $session_id): int
 	{
 		[$issued_at, $signature] = explode(self::SEPARATOR, $token, 2) + ['', ''];
-		if (!hash_equals(self::signature($key, $issued_at), $signature))
+		if (!hash_equals(self::signature($key, $session_id, $issued_at), $signature))
 		{
 			throw new invalid_token('This form token was not signed by the forum.');
 		}
@@ -35,8 +35,8 @@ final class form_token
 		return (int) $issued_at;
 	}
 
-	private static function signature(secret_key $key, string $issued_at): string
+	private static function signature(secret_key $key, string $session_id, string $issued_at): string
 	{
-		return $key->sign('form_token' . self::SEPARATOR . $issued_at);
+		return $key->sign(implode(self::SEPARATOR, ['form_token', $issued_at, $session_id]));
 	}
 }

@@ -31,7 +31,7 @@ final class delay_check_test extends TestCase
 	#[\PHPUnit\Framework\Attributes\DataProvider('delays')]
 	public function test_judges_the_time_spent_on_the_form(int $seconds, verdict $expected): void
 	{
-		$token = form_token::issue(secret_key::from_string(settings::KEY), submissions::NOW - $seconds);
+		$token = form_token::issue(secret_key::from_string(settings::KEY), submissions::SESSION, submissions::NOW - $seconds);
 
 		self::assertSame($expected, $this->check(submissions::with(token: $token)));
 	}
@@ -42,6 +42,13 @@ final class delay_check_test extends TestCase
 	#[\PHPUnit\Framework\Attributes\TestWith(['.'])]
 	public function test_refuses_a_token_the_forum_did_not_sign(string $token): void
 	{
+		self::assertSame(verdict::TokenInvalid, $this->check(submissions::with(token: $token)));
+	}
+
+	public function test_refuses_a_token_issued_to_another_visitor(): void
+	{
+		$token = form_token::issue(secret_key::from_string(settings::KEY), 'another session', submissions::NOW - 10);
+
 		self::assertSame(verdict::TokenInvalid, $this->check(submissions::with(token: $token)));
 	}
 

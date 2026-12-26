@@ -13,14 +13,31 @@ final class in_memory_bucket_store implements bucket_store
 	/** @var array<string, token_bucket> */
 	public array $buckets = [];
 
+	/** Runs once, right after a load: stands for a request that slips in between. */
+	public ?\Closure $concurrent_request = null;
+
 	public function load(string $fingerprint, quota $quota, int $now): token_bucket
 	{
-		return $this->buckets[$fingerprint] ?? token_bucket::full($quota, $now);
+		$bucket = $this->buckets[$fingerprint] ?? token_bucket::full($quota, $now);
+		$concurrent_request = $this->concurrent_request;
+		$this->concurrent_request = null;
+		if ($concurrent_request instanceof \Closure)
+		{
+			$concurrent_request();
+		}
+
+		return $bucket;
 	}
 
-	public function save(string $fingerprint, token_bucket $bucket): void
+	public function replace(string $fingerprint, token_bucket $current, token_bucket $next): bool
 	{
-		$this->buckets[$fingerprint] = $bucket;
+		if (isset($this->buckets[$fingerprint]) && $this->buckets[$fingerprint] != $current)
+		{
+			return false;
+		}
+		$this->buckets[$fingerprint] = $next;
+
+		return true;
 	}
 
 	public function purge_untouched_since(int $time): void

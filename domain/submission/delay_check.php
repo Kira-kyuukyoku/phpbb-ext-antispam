@@ -26,7 +26,7 @@ final readonly class delay_check implements submission_check
 
 		try
 		{
-			$elapsed = $submission->received_at - form_token::issued_at($submission->token, $settings->key);
+			$elapsed = $submission->received_at - form_token::issued_at($submission->token, $settings->key, $submission->session_id);
 		}
 		catch (invalid_token)
 		{

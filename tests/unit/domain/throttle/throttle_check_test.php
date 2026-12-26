@@ -72,6 +72,33 @@ final class throttle_check_test extends TestCase
 		self::assertSame(20, $this->accepted_out_of(20, $address));
 	}
 
+	public function test_simultaneous_submissions_cannot_share_the_last_token(): void
+	{
+		$this->accepted_out_of(9, self::CLIENT);
+		$first = null;
+		$this->store->concurrent_request = function () use (&$first): void
+		{
+			$first = $this->submit(self::CLIENT);
+		};
+
+		$second = $this->submit(self::CLIENT);
+
+		self::assertSame(verdict::Accepted, $first);
+		self::assertSame(verdict::Throttled, $second);
+	}
+
+	public function test_simultaneous_submissions_both_pass_while_tokens_remain(): void
+	{
+		$first = null;
+		$this->store->concurrent_request = function () use (&$first): void
+		{
+			$first = $this->submit(self::CLIENT);
+		};
+
+		self::assertSame(verdict::Accepted, $this->submit(self::CLIENT));
+		self::assertSame(verdict::Accepted, $first);
+	}
+
 	public function test_does_not_store_the_address_in_clear(): void
 	{
 		$this->submit(self::CLIENT);
