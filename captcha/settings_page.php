@@ -57,7 +57,9 @@ class settings_page
 	{
 		if (!check_form_key(self::FORM_KEY))
 		{
-			$this->stop('FORM_INVALID', $u_action, E_USER_WARNING);
+			$this->inform('FORM_INVALID', $u_action, E_USER_WARNING);
+
+			return;
 		}
 
 		try
@@ -66,20 +68,24 @@ class settings_page
 		}
 		catch (invalid_setting $e)
 		{
-			$this->stop('ACP_ALTCHA_INVALID_' . strtoupper($e->setting->value), $u_action, E_USER_WARNING);
+			$this->inform('ACP_ALTCHA_INVALID_' . strtoupper($e->setting->value), $u_action, E_USER_WARNING);
+
+			return;
 		}
 
 		$this->settings_store->save($settings);
 		$this->log->add('admin', (int) $this->user->data['user_id'], $this->user->ip, 'LOG_CONFIG_VISUAL');
-		$this->stop('CONFIG_UPDATED', $u_action, E_USER_NOTICE);
+		$this->inform('CONFIG_UPDATED', $u_action, E_USER_NOTICE);
 	}
 
-	/** @param E_USER_NOTICE|E_USER_WARNING $level */
-	private function stop(string $message, string $u_action, int $level): never
+	/**
+	 * phpBB's error handler prints the message and ends the page.
+	 *
+	 * @param E_USER_NOTICE|E_USER_WARNING $level
+	 */
+	private function inform(string $message, string $u_action, int $level): void
 	{
-		// phpBB's error handler prints the message and ends the page.
 		trigger_error($this->language->lang($message) . adm_back_link($u_action), $level);
-		exit;
 	}
 
 	private function show(protection_settings $settings, string $u_action): void

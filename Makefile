@@ -1,6 +1,6 @@
 DC = docker compose run --rm -T --user $(shell id -u):$(shell id -g) php
 
-.PHONY: install update hooks test stan cs cs-fix rector rector-fix deptrac infection quality integration functional zip shell
+.PHONY: install update hooks test stan cs cs-fix rector rector-fix deptrac infection quality integration functional zip epv shell
 
 install: hooks
 	docker compose build
@@ -23,6 +23,9 @@ functional:
 
 zip:
 	$(DC) sh dev/build_zip.sh
+
+epv: zip
+	$(DC) sh dev/epv.sh
 
 shell:
 	docker compose run --rm php bash
