@@ -1,0 +1,153 @@
+services:
+# ----- phpBB entry points -----
+# phpBB stores the state of a form in its captcha: the service must not be shared.
+    kirakyuukyoku.altcha.captcha:
+        class: kirakyuukyoku\altcha\captcha\altcha
+        shared: false
+        arguments:
+            - '@kirakyuukyoku.altcha.guard_submission'
+            - '@kirakyuukyoku.altcha.settings_store'
+            - '@request'
+            - '@user'
+            - '@template'
+            - '@language'
+            - '@controller.helper'
+            - '@kirakyuukyoku.altcha.settings_page'
+        calls:
+            - [set_name, [kirakyuukyoku.altcha.captcha]]
+        tags:
+            - { name: captcha.plugins }
+
+    kirakyuukyoku.altcha.settings_page:
+        class: kirakyuukyoku\altcha\captcha\settings_page
+        arguments:
+            - '@kirakyuukyoku.altcha.settings_form'
+            - '@kirakyuukyoku.altcha.settings_store'
+            - '@request'
+            - '@template'
+            - '@language'
+            - '@log'
+            - '@user'
+
+    kirakyuukyoku.altcha.settings_form:
+        class: kirakyuukyoku\altcha\captcha\settings_form
+        arguments:
+            - '@request'
+
+    kirakyuukyoku.altcha.challenge_controller:
+        class: kirakyuukyoku\altcha\controller\challenge_controller
+        arguments:
+            - '@kirakyuukyoku.altcha.issue_challenge'
+            - '@user'
+
+    kirakyuukyoku.altcha.registration_listener:
+        class: kirakyuukyoku\altcha\event\registration_listener
+        arguments:
+            - '@kirakyuukyoku.altcha.screen_registration_email'
+            - '@language'
+        tags:
+            - { name: event.listener }
+
+    kirakyuukyoku.altcha.purge_expired_task:
+        class: kirakyuukyoku\altcha\cron\purge_expired_task
+        arguments:
+            - '@kirakyuukyoku.altcha.purge_expired'
+            - '@config'
+        calls:
+            - [set_name, [cron.task.kirakyuukyoku.altcha.purge_expired]]
+        tags:
+            - { name: cron.task }
+
+# ----- Use cases -----
+    kirakyuukyoku.altcha.guard_submission:
+        class: kirakyuukyoku\altcha\application\guard_submission
+        arguments:
+            - '@kirakyuukyoku.altcha.submission_checks'
+            - '@kirakyuukyoku.altcha.settings_store'
+
+    kirakyuukyoku.altcha.issue_challenge:
+        class: kirakyuukyoku\altcha\application\issue_challenge
+        arguments:
+            - '@kirakyuukyoku.altcha.proof_of_work'
+            - '@kirakyuukyoku.altcha.throttle'
+            - '@kirakyuukyoku.altcha.settings_store'
+
+    kirakyuukyoku.altcha.screen_registration_email:
+        class: kirakyuukyoku\altcha\application\screen_registration_email
+        arguments:
+            - '@kirakyuukyoku.altcha.disposable_email_policy'
+            - '@kirakyuukyoku.altcha.settings_store'
+
+    kirakyuukyoku.altcha.purge_expired:
+        class: kirakyuukyoku\altcha\application\purge_expired
+        arguments:
+            - '@kirakyuukyoku.altcha.used_challenge_store'
+            - '@kirakyuukyoku.altcha.bucket_store'
+
+# ----- Submission checks, cheapest first -----
+    kirakyuukyoku.altcha.submission_checks:
+        class: phpbb\di\ordered_service_collection
+        arguments:
+            - '@service_container'
+        tags:
+            - { name: service_collection, tag: kirakyuukyoku.altcha.submission_check }
+
+    kirakyuukyoku.altcha.honeypot_check:
+        class: kirakyuukyoku\altcha\domain\submission\honeypot_check
+        tags:
+            - { name: kirakyuukyoku.altcha.submission_check, order: 10 }
+
+    kirakyuukyoku.altcha.delay_check:
+        class: kirakyuukyoku\altcha\domain\submission\delay_check
+        tags:
+            - { name: kirakyuukyoku.altcha.submission_check, order: 20 }
+
+    kirakyuukyoku.altcha.throttle_check:
+        class: kirakyuukyoku\altcha\domain\throttle\throttle_check
+        arguments:
+            - '@kirakyuukyoku.altcha.throttle'
+        tags:
+            - { name: kirakyuukyoku.altcha.submission_check, order: 30 }
+
+    kirakyuukyoku.altcha.proof_check:
+        class: kirakyuukyoku\altcha\domain\challenge\proof_check
+        arguments:
+            - '@kirakyuukyoku.altcha.proof_of_work'
+            - '@kirakyuukyoku.altcha.used_challenge_store'
+        tags:
+            - { name: kirakyuukyoku.altcha.submission_check, order: 40 }
+
+# ----- Domain services -----
+    kirakyuukyoku.altcha.throttle:
+        class: kirakyuukyoku\altcha\domain\throttle\throttle
+        arguments:
+            - '@kirakyuukyoku.altcha.bucket_store'
+
+    kirakyuukyoku.altcha.disposable_email_policy:
+        class: kirakyuukyoku\altcha\domain\email\disposable_email_policy
+        arguments:
+            - '@kirakyuukyoku.altcha.disposable_domain_list'
+
+# ----- Adapters -----
+    kirakyuukyoku.altcha.settings_store:
+        class: kirakyuukyoku\altcha\infrastructure\config\config_settings_store
+        arguments:
+            - '@config'
+
+    kirakyuukyoku.altcha.proof_of_work:
+        class: kirakyuukyoku\altcha\infrastructure\altcha\pbkdf2_proof_of_work
+
+    kirakyuukyoku.altcha.disposable_domain_list:
+        class: kirakyuukyoku\altcha\infrastructure\file\bundled_domain_list
+
+    kirakyuukyoku.altcha.used_challenge_store:
+        class: kirakyuukyoku\altcha\infrastructure\database\used_challenge_table
+        arguments:
+            - '@dbal.conn'
+            - '%core.table_prefix%kk_altcha_used'
+
+    kirakyuukyoku.altcha.bucket_store:
+        class: kirakyuukyoku\altcha\infrastructure\database\bucket_table
+        arguments:
+            - '@dbal.conn'
+            - '%core.table_prefix%kk_altcha_bucket'

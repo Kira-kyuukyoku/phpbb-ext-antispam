@@ -1,0 +1,42 @@
+<?php
+
+/**
+ * ALTCHA extension for phpBB.
+ *
+ * @copyright (c) 2026 Kira-kyuukyoku <https://www.nekoro.fr/>
+ * @license GPL-2.0-only
+ */
+
+declare(strict_types=1);
+
+namespace kirakyuukyoku\altcha\controller;
+
+use kirakyuukyoku\altcha\application\challenge_limit_reached;
+use kirakyuukyoku\altcha\application\issue_challenge;
+use kirakyuukyoku\altcha\domain\throttle\client_address;
+use phpbb\user;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
+
+class challenge_controller
+{
+	private const array NOT_CACHED = ['Cache-Control' => 'no-store, private'];
+
+	public function __construct(private readonly issue_challenge $issue_challenge, private readonly user $user)
+	{
+	}
+
+	public function handle(): JsonResponse
+	{
+		try
+		{
+			$challenge = $this->issue_challenge->execute(client_address::from_string($this->user->ip), time());
+		}
+		catch (challenge_limit_reached)
+		{
+			return new JsonResponse(null, Response::HTTP_TOO_MANY_REQUESTS, self::NOT_CACHED);
+		}
+
+		return new JsonResponse($challenge, Response::HTTP_OK, self::NOT_CACHED);
+	}
+}

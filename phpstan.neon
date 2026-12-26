@@ -1,8 +1,32 @@
 parameters:
     level: 10
+    # phpBB sets the page template and title on its modules without declaring them.
+    universalObjectCratesClasses: [acp_captcha]
     tmpDir: .cache/phpstan
+    scanDirectories:
+        - .cache/phpbb/phpBB/phpbb
+        - .cache/phpbb/phpBB/vendor/symfony
+    stubFiles:
+        - dev/phpstan/phpbb.stub
+    scanFiles:
+        - .cache/phpbb/phpBB/includes/acp/acp_captcha.php
+        - .cache/phpbb/phpBB/includes/constants.php
+        - .cache/phpbb/phpBB/includes/functions.php
+        - .cache/phpbb/phpBB/includes/functions_acp.php
+        - .cache/phpbb/phpBB/includes/functions_content.php
+    ignoreErrors:
+        # phpBB's own signatures are untyped: these classes only override them.
+        - { identifier: missingType.iterableValue, path: migrations/* }
+        # Refusing old PHP versions is the purpose of this test.
+        - { identifier: smaller.alwaysFalse, path: ext.php }
     paths:
         - domain
         - application
         - infrastructure
+        - migrations
+        - cron
+        - captcha
+        - controller
+        - event
+        - ext.php
         - tests/unit

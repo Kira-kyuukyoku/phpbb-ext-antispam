@@ -1,0 +1,28 @@
+{% INCLUDECSS '@kirakyuukyoku_altcha/altcha.css' %}
+{% INCLUDECSS '@kirakyuukyoku_altcha/protection.css' %}
+{% INCLUDEJS '@kirakyuukyoku_altcha/js/altcha.min.js' %}
+{% INCLUDEJS '@kirakyuukyoku_altcha/js/setup.js' %}
+
+{% if S_TYPE == 1 %}
+<div class="panel captcha-panel">
+	<div class="inner">
+	<h3 class="captcha-title">{{ lang('CONFIRMATION') }}</h3>
+	<fieldset class="fields2">
+{% endif %}
+
+	<div class="altcha-protection">
+		<altcha-widget name="altcha_payload" auto="onfocus" challenge="{{ U_ALTCHA_CHALLENGE }}" language="{{ ALTCHA_LANGUAGE|e('html') }}" data-strings="{{ ALTCHA_STRINGS|e('html') }}"></altcha-widget>
+		<noscript><p class="error">{{ lang('ALTCHA_NOSCRIPT') }}</p></noscript>
+		<div class="altcha-extra" aria-hidden="true">
+			<label for="{{ ALTCHA_HONEYPOT }}">{{ lang('ALTCHA_HONEYPOT_LABEL') }}</label>
+			<input type="text" name="{{ ALTCHA_HONEYPOT }}" id="{{ ALTCHA_HONEYPOT }}" value="" tabindex="-1" autocomplete="off">
+		</div>
+		<input type="hidden" name="altcha_token" value="{{ ALTCHA_TOKEN }}">
+		<input type="hidden" name="confirm_id" value="{{ CONFIRM_ID }}">
+	</div>
+
+{% if S_TYPE == 1 %}
+	</fieldset>
+	</div>
+</div>
+{% endif %}

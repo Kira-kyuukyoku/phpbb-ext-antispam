@@ -1,0 +1,80 @@
+<?php
+
+namespace phpbb
+{
+	class session
+	{
+		/** @var string */
+		public $session_id;
+		/** @var string */
+		public $ip;
+		/** @var array{user_id: int|string} */
+		public $data;
+	}
+}
+
+namespace phpbb\language
+{
+	class language
+	{
+		/** @return string */
+		public function lang() {}
+	}
+}
+
+namespace phpbb\request
+{
+	interface request_interface
+	{
+		/**
+		 * @template T
+		 * @param string $var_name
+		 * @param T $default
+		 * @param bool $multibyte
+		 * @param int $super_global
+		 * @return (T is string ? string : (T is bool ? bool : (T is int ? int : T)))
+		 */
+		public function variable($var_name, $default, $multibyte = false, $super_global = self::REQUEST);
+	}
+}
+
+namespace phpbb\captcha\plugins
+{
+	abstract class captcha_abstract
+	{
+		/** @var string */
+		var $confirm_id;
+		/** @var string */
+		var $confirm_code;
+		/** @var string */
+		var $code;
+		/** @var int */
+		var $type;
+		/** @var bool|int */
+		var $solved;
+	}
+}
+
+namespace phpbb\event
+{
+	class data
+	{
+		/** @return array<string, mixed> */
+		public function get_data() {}
+	}
+}
+
+namespace
+{
+	class acp_captcha
+	{
+		/** @var string */
+		var $u_action;
+	}
+
+	/**
+	 * @param string $u_action
+	 * @return string
+	 */
+	function adm_back_link($u_action) {}
+}

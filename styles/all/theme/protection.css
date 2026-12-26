@@ -1,0 +1,12 @@
+.altcha-protection {
+	margin: 10px 0;
+}
+
+/* Out of sight rather than display: none, which bots look for. */
+.altcha-extra {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}

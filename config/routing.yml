@@ -1,0 +1,4 @@
+kirakyuukyoku_altcha_challenge:
+    path: /altcha/challenge
+    methods: [GET]
+    defaults: { _controller: kirakyuukyoku.altcha.challenge_controller:handle }

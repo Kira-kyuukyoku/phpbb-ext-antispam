@@ -19,6 +19,7 @@ jobs:
           php-version: '8.4'
           coverage: none
       - run: composer install --prefer-dist --no-progress
+      - run: sh dev/setup_phpbb.sh
       - run: composer quality
 
   phpbb:

@@ -1,0 +1,66 @@
+{% INCLUDE 'overall_header.html' %}
+
+<h1>{{ lang('CAPTCHA_ALTCHA') }}</h1>
+<p>{{ lang('ACP_ALTCHA_EXPLAIN') }}</p>
+
+{% if S_ALTCHA_INSECURE %}
+<div class="errorbox"><p>{{ lang('ACP_ALTCHA_INSECURE') }}</p></div>
+{% endif %}
+
+<form id="acp_altcha" method="post" action="{{ U_ACTION }}">
+<fieldset>
+	<legend>{{ lang('ACP_ALTCHA_CHALLENGE') }}</legend>
+	<dl>
+		<dt><label for="altcha_complexity">{{ lang('ACP_ALTCHA_COMPLEXITY') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_ALTCHA_COMPLEXITY_EXPLAIN') }}</span></dt>
+		<dd><select id="altcha_complexity" name="altcha_complexity">
+			{% for complexity in loops.altcha_complexity %}
+			<option value="{{ complexity.VALUE }}"{% if complexity.S_SELECTED %} selected{% endif %}>{{ complexity.LABEL }}</option>
+			{% endfor %}
+		</select></dd>
+	</dl>
+	<dl>
+		<dt><label for="altcha_lifetime">{{ lang('ACP_ALTCHA_LIFETIME') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_ALTCHA_LIFETIME_EXPLAIN') }}</span></dt>
+		<dd><input type="number" id="altcha_lifetime" name="altcha_lifetime" min="60" max="3600" value="{{ ALTCHA_LIFETIME }}"> {{ lang('SECONDS') }}</dd>
+	</dl>
+</fieldset>
+
+<fieldset>
+	<legend>{{ lang('ACP_ALTCHA_FORMS') }}</legend>
+	<dl>
+		<dt><label for="altcha_minimum_delay">{{ lang('ACP_ALTCHA_MINIMUM_DELAY') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_ALTCHA_MINIMUM_DELAY_EXPLAIN') }}</span></dt>
+		<dd><input type="number" id="altcha_minimum_delay" name="altcha_minimum_delay" min="0" max="60" value="{{ ALTCHA_MINIMUM_DELAY }}"> {{ lang('SECONDS') }}</dd>
+	</dl>
+	<dl>
+		<dt><label for="altcha_block_disposable">{{ lang('ACP_ALTCHA_BLOCK_DISPOSABLE') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_ALTCHA_BLOCK_DISPOSABLE_EXPLAIN') }}</span></dt>
+		<dd>
+			<label><input type="radio" class="radio" id="altcha_block_disposable" name="altcha_block_disposable" value="1"{% if S_ALTCHA_BLOCK_DISPOSABLE %} checked{% endif %}> {{ lang('YES') }}</label>
+			<label><input type="radio" class="radio" name="altcha_block_disposable" value="0"{% if not S_ALTCHA_BLOCK_DISPOSABLE %} checked{% endif %}> {{ lang('NO') }}</label>
+		</dd>
+	</dl>
+</fieldset>
+
+<fieldset>
+	<legend>{{ lang('ACP_ALTCHA_LIMIT') }}</legend>
+	<dl>
+		<dt><label for="altcha_burst">{{ lang('ACP_ALTCHA_BURST') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_ALTCHA_BURST_EXPLAIN') }}</span></dt>
+		<dd><input type="number" id="altcha_burst" name="altcha_burst" min="1" max="100" value="{{ ALTCHA_BURST }}"></dd>
+	</dl>
+	<dl>
+		<dt><label for="altcha_refill">{{ lang('ACP_ALTCHA_REFILL') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_ALTCHA_REFILL_EXPLAIN') }}</span></dt>
+		<dd><input type="number" id="altcha_refill" name="altcha_refill" min="1" max="100" value="{{ ALTCHA_REFILL }}"></dd>
+	</dl>
+</fieldset>
+
+<fieldset>
+	<legend>{{ lang('ACP_SUBMIT_CHANGES') }}</legend>
+	<p class="submit-buttons">
+		<input type="hidden" name="select_captcha" value="kirakyuukyoku.altcha.captcha">
+		<input type="hidden" name="configure" value="1">
+		<input class="button1" type="submit" name="submit" value="{{ lang('SUBMIT') }}">
+		<input class="button2" type="reset" name="reset" value="{{ lang('RESET') }}">
+	</p>
+	{{ S_FORM_TOKEN }}
+</fieldset>
+</form>
+
+{% INCLUDE 'overall_footer.html' %}
