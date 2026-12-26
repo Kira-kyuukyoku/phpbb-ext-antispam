@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\domain\email;
+namespace kirakyuukyoku\antispam\domain\email;
 
 final readonly class disposable_email_policy
 {

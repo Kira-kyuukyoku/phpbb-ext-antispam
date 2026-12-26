@@ -1,14 +1,14 @@
 <?php
 
-namespace kirakyuukyoku\altcha\tests\integration\infrastructure;
+namespace kirakyuukyoku\antispam\tests\integration\infrastructure;
 
-use kirakyuukyoku\altcha\domain\challenge\complexity;
-use kirakyuukyoku\altcha\domain\challenge\lifetime;
-use kirakyuukyoku\altcha\domain\challenge\secret_key;
-use kirakyuukyoku\altcha\domain\setting\protection_settings;
-use kirakyuukyoku\altcha\domain\submission\minimum_delay;
-use kirakyuukyoku\altcha\domain\throttle\quota;
-use kirakyuukyoku\altcha\infrastructure\config\config_settings_store;
+use kirakyuukyoku\antispam\domain\challenge\complexity;
+use kirakyuukyoku\antispam\domain\challenge\lifetime;
+use kirakyuukyoku\antispam\domain\challenge\secret_key;
+use kirakyuukyoku\antispam\domain\setting\protection_settings;
+use kirakyuukyoku\antispam\domain\submission\minimum_delay;
+use kirakyuukyoku\antispam\domain\throttle\quota;
+use kirakyuukyoku\antispam\infrastructure\config\config_settings_store;
 
 class config_settings_store_test extends \phpbb_test_case
 {

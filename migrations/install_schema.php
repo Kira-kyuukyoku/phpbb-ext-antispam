@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\migrations;
+namespace kirakyuukyoku\antispam\migrations;
 
 use phpbb\db\migration\migration;
 
@@ -22,14 +22,14 @@ class install_schema extends migration
 
 	public function effectively_installed()
 	{
-		return $this->db_tools->sql_table_exists($this->table_prefix . 'kk_altcha_used');
+		return $this->db_tools->sql_table_exists($this->table_prefix . 'kk_antispam_used');
 	}
 
 	public function update_schema()
 	{
 		return [
 			'add_tables' => [
-				$this->table_prefix . 'kk_altcha_used' => [
+				$this->table_prefix . 'kk_antispam_used' => [
 					'COLUMNS' => [
 						'fingerprint' => ['VCHAR:64', ''],
 						'expires_at' => ['TIMESTAMP', 0],
@@ -37,7 +37,7 @@ class install_schema extends migration
 					'PRIMARY_KEY' => 'fingerprint',
 					'KEYS' => ['expires_at' => ['INDEX', 'expires_at']],
 				],
-				$this->table_prefix . 'kk_altcha_bucket' => [
+				$this->table_prefix . 'kk_antispam_bucket' => [
 					'COLUMNS' => [
 						'fingerprint' => ['VCHAR:64', ''],
 						'tokens' => ['PDECIMAL', 0],
@@ -54,8 +54,8 @@ class install_schema extends migration
 	{
 		return [
 			'drop_tables' => [
-				$this->table_prefix . 'kk_altcha_used',
-				$this->table_prefix . 'kk_altcha_bucket',
+				$this->table_prefix . 'kk_antispam_used',
+				$this->table_prefix . 'kk_antispam_bucket',
 			],
 		];
 	}

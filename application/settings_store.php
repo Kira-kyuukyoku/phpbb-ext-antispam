@@ -9,9 +9,9 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\application;
+namespace kirakyuukyoku\antispam\application;
 
-use kirakyuukyoku\altcha\domain\setting\protection_settings;
+use kirakyuukyoku\antispam\domain\setting\protection_settings;
 
 interface settings_store
 {

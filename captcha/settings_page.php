@@ -9,12 +9,12 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\captcha;
+namespace kirakyuukyoku\antispam\captcha;
 
-use kirakyuukyoku\altcha\application\settings_store;
-use kirakyuukyoku\altcha\domain\challenge\complexity;
-use kirakyuukyoku\altcha\domain\setting\invalid_setting;
-use kirakyuukyoku\altcha\domain\setting\protection_settings;
+use kirakyuukyoku\antispam\application\settings_store;
+use kirakyuukyoku\antispam\domain\challenge\complexity;
+use kirakyuukyoku\antispam\domain\setting\invalid_setting;
+use kirakyuukyoku\antispam\domain\setting\protection_settings;
 use phpbb\language\language;
 use phpbb\log\log_interface;
 use phpbb\request\request_interface;
@@ -41,9 +41,9 @@ class settings_page
 	/** @param \acp_captcha $module */
 	public function display($module): void
 	{
-		$this->language->add_lang('acp', 'kirakyuukyoku/altcha');
+		$this->language->add_lang('acp', 'kirakyuukyoku/antispam');
 		add_form_key(self::FORM_KEY);
-		$module->tpl_name = '@kirakyuukyoku_altcha/acp_altcha';
+		$module->tpl_name = '@kirakyuukyoku_antispam/acp_altcha';
 		$module->page_title = 'ACP_VC_SETTINGS';
 
 		if ($this->request->is_set_post('submit'))

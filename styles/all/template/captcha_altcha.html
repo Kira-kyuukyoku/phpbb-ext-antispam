@@ -1,10 +1,10 @@
-{% INCLUDECSS '@kirakyuukyoku_altcha/altcha.css' %}
-{% INCLUDECSS '@kirakyuukyoku_altcha/protection.css' %}
+{% INCLUDECSS '@kirakyuukyoku_antispam/altcha.css' %}
+{% INCLUDECSS '@kirakyuukyoku_antispam/protection.css' %}
 {% if not definition.INCLUDED_ALTCHAJS %}
-	{% INCLUDEJS '@kirakyuukyoku_altcha/js/altcha.min.js' %}
+	{% INCLUDEJS '@kirakyuukyoku_antispam/js/altcha.min.js' %}
 	{% DEFINE INCLUDED_ALTCHAJS = true %}
 {% endif %}
-{% INCLUDEJS '@kirakyuukyoku_altcha/js/setup.js' %}
+{% INCLUDEJS '@kirakyuukyoku_antispam/js/setup.js' %}
 
 {% if S_TYPE == 1 %}
 <div class="panel captcha-panel">

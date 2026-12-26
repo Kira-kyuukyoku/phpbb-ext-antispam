@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\infrastructure\database;
+namespace kirakyuukyoku\antispam\infrastructure\database;
 
 use phpbb\db\driver\driver_interface;
 

@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\application;
+namespace kirakyuukyoku\antispam\application;
 
 final class challenge_limit_reached extends \RuntimeException
 {

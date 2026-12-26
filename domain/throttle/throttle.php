@@ -9,9 +9,9 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\domain\throttle;
+namespace kirakyuukyoku\antispam\domain\throttle;
 
-use kirakyuukyoku\altcha\domain\challenge\secret_key;
+use kirakyuukyoku\antispam\domain\challenge\secret_key;
 
 final readonly class throttle
 {

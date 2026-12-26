@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\language;
+namespace kirakyuukyoku\antispam\tests\unit\language;
 
 final class translation_test extends \PHPUnit\Framework\TestCase
 {

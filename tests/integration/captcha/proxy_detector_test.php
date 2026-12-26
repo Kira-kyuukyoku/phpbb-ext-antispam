@@ -1,8 +1,8 @@
 <?php
 
-namespace kirakyuukyoku\altcha\tests\integration\captcha;
+namespace kirakyuukyoku\antispam\tests\integration\captcha;
 
-use kirakyuukyoku\altcha\captcha\proxy_detector;
+use kirakyuukyoku\antispam\captcha\proxy_detector;
 
 class proxy_detector_test extends \phpbb_test_case
 {

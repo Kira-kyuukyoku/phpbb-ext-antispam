@@ -9,9 +9,9 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\infrastructure\file;
+namespace kirakyuukyoku\antispam\infrastructure\file;
 
-use kirakyuukyoku\altcha\domain\email\disposable_domain_list;
+use kirakyuukyoku\antispam\domain\email\disposable_domain_list;
 
 final class bundled_domain_list implements disposable_domain_list
 {

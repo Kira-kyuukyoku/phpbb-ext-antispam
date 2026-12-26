@@ -1,14 +1,14 @@
 <?php
 
-namespace kirakyuukyoku\altcha\tests\integration\captcha;
+namespace kirakyuukyoku\antispam\tests\integration\captcha;
 
-use kirakyuukyoku\altcha\application\issue_challenge;
-use kirakyuukyoku\altcha\captcha\challenge_response;
-use kirakyuukyoku\altcha\domain\throttle\throttle;
-use kirakyuukyoku\altcha\infrastructure\altcha\pbkdf2_proof_of_work;
-use kirakyuukyoku\altcha\infrastructure\config\config_settings_store;
-use kirakyuukyoku\altcha\infrastructure\database\bucket_table;
-use kirakyuukyoku\altcha\tests\integration\extension_database_test_case;
+use kirakyuukyoku\antispam\application\issue_challenge;
+use kirakyuukyoku\antispam\captcha\challenge_response;
+use kirakyuukyoku\antispam\domain\throttle\throttle;
+use kirakyuukyoku\antispam\infrastructure\altcha\pbkdf2_proof_of_work;
+use kirakyuukyoku\antispam\infrastructure\config\config_settings_store;
+use kirakyuukyoku\antispam\infrastructure\database\bucket_table;
+use kirakyuukyoku\antispam\tests\integration\extension_database_test_case;
 
 class challenge_response_test extends extension_database_test_case
 {
@@ -38,15 +38,15 @@ class challenge_response_test extends extension_database_test_case
 		$user = $this->createMock('\phpbb\user');
 		$user->ip = '8.8.8.8';
 		$settings_store = new config_settings_store(new \phpbb\config\config([
-			'kk_altcha_key' => str_repeat('ab', 32),
-			'kk_altcha_complexity' => 'low',
-			'kk_altcha_lifetime' => 300,
-			'kk_altcha_minimum_delay' => 3,
-			'kk_altcha_burst' => 10,
-			'kk_altcha_refill' => 5,
-			'kk_altcha_block_disposable' => 1,
+			'kk_antispam_key' => str_repeat('ab', 32),
+			'kk_antispam_complexity' => 'low',
+			'kk_antispam_lifetime' => 300,
+			'kk_antispam_minimum_delay' => 3,
+			'kk_antispam_burst' => 10,
+			'kk_antispam_refill' => 5,
+			'kk_antispam_block_disposable' => 1,
 		]));
-		$throttle = new throttle(new bucket_table($this->db, 'phpbb_kk_altcha_bucket'));
+		$throttle = new throttle(new bucket_table($this->db, 'phpbb_kk_antispam_bucket'));
 
 		return new challenge_response(new issue_challenge(new pbkdf2_proof_of_work(), $throttle, $settings_store), $user);
 	}

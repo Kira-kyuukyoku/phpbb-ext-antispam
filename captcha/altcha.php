@@ -9,16 +9,16 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\captcha;
+namespace kirakyuukyoku\antispam\captcha;
 
-use kirakyuukyoku\altcha\application\guard_submission;
-use kirakyuukyoku\altcha\application\settings_store;
-use kirakyuukyoku\altcha\domain\submission\form_token;
-use kirakyuukyoku\altcha\domain\submission\form_type;
-use kirakyuukyoku\altcha\domain\submission\honeypot_check;
-use kirakyuukyoku\altcha\domain\submission\submission;
-use kirakyuukyoku\altcha\domain\submission\verdict;
-use kirakyuukyoku\altcha\domain\throttle\client_address;
+use kirakyuukyoku\antispam\application\guard_submission;
+use kirakyuukyoku\antispam\application\settings_store;
+use kirakyuukyoku\antispam\domain\submission\form_token;
+use kirakyuukyoku\antispam\domain\submission\form_type;
+use kirakyuukyoku\antispam\domain\submission\honeypot_check;
+use kirakyuukyoku\antispam\domain\submission\submission;
+use kirakyuukyoku\antispam\domain\submission\verdict;
+use kirakyuukyoku\antispam\domain\throttle\client_address;
 use phpbb\captcha\plugins\captcha_abstract;
 use phpbb\language\language;
 use phpbb\request\request_interface;
@@ -27,7 +27,7 @@ use phpbb\user;
 
 class altcha extends captcha_abstract
 {
-	private const string EXTENSION = 'kirakyuukyoku/altcha';
+	private const string EXTENSION = 'kirakyuukyoku/antispam';
 	private const string PAYLOAD_FIELD = 'altcha_payload';
 	private const string TOKEN_FIELD = 'altcha_token';
 
@@ -128,13 +128,13 @@ class altcha extends captcha_abstract
 			'U_ALTCHA_CHALLENGE' => $this->challenge_url(),
 		]);
 
-		return '@kirakyuukyoku_altcha/captcha_altcha.html';
+		return '@kirakyuukyoku_antispam/captcha_altcha.html';
 	}
 
 	/** @param string $id */
 	public function get_demo_template($id): string
 	{
-		return '@kirakyuukyoku_altcha/captcha_altcha_demo.html';
+		return '@kirakyuukyoku_antispam/captcha_altcha_demo.html';
 	}
 
 	/**

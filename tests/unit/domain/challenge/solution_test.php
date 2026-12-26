@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\domain\challenge;
+namespace kirakyuukyoku\antispam\tests\unit\domain\challenge;
 
-use kirakyuukyoku\altcha\domain\challenge\invalid_solution;
-use kirakyuukyoku\altcha\domain\challenge\solution;
+use kirakyuukyoku\antispam\domain\challenge\invalid_solution;
+use kirakyuukyoku\antispam\domain\challenge\solution;
 use PHPUnit\Framework\TestCase;
 
 final class solution_test extends TestCase

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\application;
+namespace kirakyuukyoku\antispam\tests\unit\application;
 
-use kirakyuukyoku\altcha\application\guard_submission;
-use kirakyuukyoku\altcha\domain\submission\submission_check;
-use kirakyuukyoku\altcha\domain\submission\verdict;
-use kirakyuukyoku\altcha\tests\unit\fake\fixed_settings_store;
-use kirakyuukyoku\altcha\tests\unit\fake\settings;
-use kirakyuukyoku\altcha\tests\unit\fake\submissions;
+use kirakyuukyoku\antispam\application\guard_submission;
+use kirakyuukyoku\antispam\domain\submission\submission_check;
+use kirakyuukyoku\antispam\domain\submission\verdict;
+use kirakyuukyoku\antispam\tests\unit\fake\fixed_settings_store;
+use kirakyuukyoku\antispam\tests\unit\fake\settings;
+use kirakyuukyoku\antispam\tests\unit\fake\submissions;
 use PHPUnit\Framework\TestCase;
 
 final class guard_submission_test extends TestCase

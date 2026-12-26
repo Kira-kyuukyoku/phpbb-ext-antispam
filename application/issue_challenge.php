@@ -9,13 +9,13 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\application;
+namespace kirakyuukyoku\antispam\application;
 
-use kirakyuukyoku\altcha\domain\challenge\proof_of_work;
-use kirakyuukyoku\altcha\domain\throttle\client_address;
-use kirakyuukyoku\altcha\domain\throttle\quota;
-use kirakyuukyoku\altcha\domain\throttle\throttle;
-use kirakyuukyoku\altcha\domain\throttle\throttle_scope;
+use kirakyuukyoku\antispam\domain\challenge\proof_of_work;
+use kirakyuukyoku\antispam\domain\throttle\client_address;
+use kirakyuukyoku\antispam\domain\throttle\quota;
+use kirakyuukyoku\antispam\domain\throttle\throttle;
+use kirakyuukyoku\antispam\domain\throttle\throttle_scope;
 
 final readonly class issue_challenge
 {

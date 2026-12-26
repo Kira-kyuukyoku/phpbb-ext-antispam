@@ -1,12 +1,12 @@
 <?php
 
-namespace kirakyuukyoku\altcha\tests\integration\captcha;
+namespace kirakyuukyoku\antispam\tests\integration\captcha;
 
-use kirakyuukyoku\altcha\captcha\settings_form;
-use kirakyuukyoku\altcha\domain\challenge\complexity;
-use kirakyuukyoku\altcha\domain\challenge\secret_key;
-use kirakyuukyoku\altcha\domain\setting\invalid_setting;
-use kirakyuukyoku\altcha\domain\setting\setting_name;
+use kirakyuukyoku\antispam\captcha\settings_form;
+use kirakyuukyoku\antispam\domain\challenge\complexity;
+use kirakyuukyoku\antispam\domain\challenge\secret_key;
+use kirakyuukyoku\antispam\domain\setting\invalid_setting;
+use kirakyuukyoku\antispam\domain\setting\setting_name;
 
 class settings_form_test extends \phpbb_test_case
 {

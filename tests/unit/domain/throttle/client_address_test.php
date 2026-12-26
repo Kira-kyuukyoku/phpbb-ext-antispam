@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\domain\throttle;
+namespace kirakyuukyoku\antispam\tests\unit\domain\throttle;
 
-use kirakyuukyoku\altcha\domain\challenge\secret_key;
-use kirakyuukyoku\altcha\domain\throttle\client_address;
-use kirakyuukyoku\altcha\domain\throttle\throttle_scope;
+use kirakyuukyoku\antispam\domain\challenge\secret_key;
+use kirakyuukyoku\antispam\domain\throttle\client_address;
+use kirakyuukyoku\antispam\domain\throttle\throttle_scope;
 
 final class client_address_test extends \PHPUnit\Framework\TestCase
 {

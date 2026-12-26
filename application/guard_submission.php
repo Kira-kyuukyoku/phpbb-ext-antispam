@@ -9,14 +9,14 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\application;
+namespace kirakyuukyoku\antispam\application;
 
-use kirakyuukyoku\altcha\domain\submission\submission;
-use kirakyuukyoku\altcha\domain\submission\verdict;
+use kirakyuukyoku\antispam\domain\submission\submission;
+use kirakyuukyoku\antispam\domain\submission\verdict;
 
 final readonly class guard_submission
 {
-	/** @param iterable<\kirakyuukyoku\altcha\domain\submission\submission_check> $checks cheapest first: the first refusal ends the chain */
+	/** @param iterable<\kirakyuukyoku\antispam\domain\submission\submission_check> $checks cheapest first: the first refusal ends the chain */
 	public function __construct(private iterable $checks, private settings_store $settings_store)
 	{
 	}

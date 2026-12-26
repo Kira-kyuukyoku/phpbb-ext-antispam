@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\fake;
+namespace kirakyuukyoku\antispam\tests\unit\fake;
 
-use kirakyuukyoku\altcha\domain\challenge\complexity;
-use kirakyuukyoku\altcha\domain\challenge\lifetime;
-use kirakyuukyoku\altcha\domain\challenge\secret_key;
-use kirakyuukyoku\altcha\domain\setting\protection_settings;
-use kirakyuukyoku\altcha\domain\submission\minimum_delay;
-use kirakyuukyoku\altcha\domain\throttle\quota;
+use kirakyuukyoku\antispam\domain\challenge\complexity;
+use kirakyuukyoku\antispam\domain\challenge\lifetime;
+use kirakyuukyoku\antispam\domain\challenge\secret_key;
+use kirakyuukyoku\antispam\domain\setting\protection_settings;
+use kirakyuukyoku\antispam\domain\submission\minimum_delay;
+use kirakyuukyoku\antispam\domain\throttle\quota;
 
 final class settings
 {

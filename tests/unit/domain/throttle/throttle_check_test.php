@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\domain\throttle;
+namespace kirakyuukyoku\antispam\tests\unit\domain\throttle;
 
-use kirakyuukyoku\altcha\domain\submission\verdict;
-use kirakyuukyoku\altcha\domain\throttle\throttle;
-use kirakyuukyoku\altcha\domain\throttle\throttle_check;
-use kirakyuukyoku\altcha\tests\unit\fake\in_memory_bucket_store;
-use kirakyuukyoku\altcha\tests\unit\fake\settings;
-use kirakyuukyoku\altcha\tests\unit\fake\submissions;
+use kirakyuukyoku\antispam\domain\submission\verdict;
+use kirakyuukyoku\antispam\domain\throttle\throttle;
+use kirakyuukyoku\antispam\domain\throttle\throttle_check;
+use kirakyuukyoku\antispam\tests\unit\fake\in_memory_bucket_store;
+use kirakyuukyoku\antispam\tests\unit\fake\settings;
+use kirakyuukyoku\antispam\tests\unit\fake\submissions;
 use PHPUnit\Framework\TestCase;
 
 final class throttle_check_test extends TestCase

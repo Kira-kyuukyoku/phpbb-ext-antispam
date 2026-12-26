@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\fake;
+namespace kirakyuukyoku\antispam\tests\unit\fake;
 
-use kirakyuukyoku\altcha\domain\challenge\used_challenge_store;
+use kirakyuukyoku\antispam\domain\challenge\used_challenge_store;
 
 final class in_memory_used_challenge_store implements used_challenge_store
 {

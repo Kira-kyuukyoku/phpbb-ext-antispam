@@ -1,10 +1,10 @@
 <?php
 
-namespace kirakyuukyoku\altcha\tests\integration\infrastructure;
+namespace kirakyuukyoku\antispam\tests\integration\infrastructure;
 
-use kirakyuukyoku\altcha\domain\submission\form_type;
-use kirakyuukyoku\altcha\infrastructure\database\confirm_table;
-use kirakyuukyoku\altcha\tests\integration\extension_database_test_case;
+use kirakyuukyoku\antispam\domain\submission\form_type;
+use kirakyuukyoku\antispam\infrastructure\database\confirm_table;
+use kirakyuukyoku\antispam\tests\integration\extension_database_test_case;
 
 class confirm_table_test extends extension_database_test_case
 {

@@ -1,12 +1,12 @@
 <?php
 
-namespace kirakyuukyoku\altcha\tests\integration\event;
+namespace kirakyuukyoku\antispam\tests\integration\event;
 
-use kirakyuukyoku\altcha\application\solved_captcha_store;
-use kirakyuukyoku\altcha\domain\submission\form_type;
-use kirakyuukyoku\altcha\event\single_use_listener;
-use kirakyuukyoku\altcha\ext;
-use kirakyuukyoku\altcha\tests\integration\english;
+use kirakyuukyoku\antispam\application\solved_captcha_store;
+use kirakyuukyoku\antispam\domain\submission\form_type;
+use kirakyuukyoku\antispam\event\single_use_listener;
+use kirakyuukyoku\antispam\ext;
+use kirakyuukyoku\antispam\tests\integration\english;
 
 class single_use_listener_test extends \phpbb_test_case
 {

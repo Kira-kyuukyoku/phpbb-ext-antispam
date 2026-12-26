@@ -9,9 +9,9 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\application;
+namespace kirakyuukyoku\antispam\application;
 
-use kirakyuukyoku\altcha\domain\email\disposable_email_policy;
+use kirakyuukyoku\antispam\domain\email\disposable_email_policy;
 
 final readonly class screen_email
 {

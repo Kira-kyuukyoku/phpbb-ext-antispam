@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\domain\submission;
+namespace kirakyuukyoku\antispam\tests\unit\domain\submission;
 
-use kirakyuukyoku\altcha\domain\challenge\secret_key;
-use kirakyuukyoku\altcha\domain\submission\form_token;
-use kirakyuukyoku\altcha\domain\submission\honeypot_check;
+use kirakyuukyoku\antispam\domain\challenge\secret_key;
+use kirakyuukyoku\antispam\domain\submission\form_token;
+use kirakyuukyoku\antispam\domain\submission\honeypot_check;
 
 final class form_token_test extends \PHPUnit\Framework\TestCase
 {

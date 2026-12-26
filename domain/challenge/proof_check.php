@@ -9,12 +9,12 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\domain\challenge;
+namespace kirakyuukyoku\antispam\domain\challenge;
 
-use kirakyuukyoku\altcha\domain\setting\protection_settings;
-use kirakyuukyoku\altcha\domain\submission\submission;
-use kirakyuukyoku\altcha\domain\submission\submission_check;
-use kirakyuukyoku\altcha\domain\submission\verdict;
+use kirakyuukyoku\antispam\domain\setting\protection_settings;
+use kirakyuukyoku\antispam\domain\submission\submission;
+use kirakyuukyoku\antispam\domain\submission\submission_check;
+use kirakyuukyoku\antispam\domain\submission\verdict;
 
 final readonly class proof_check implements submission_check
 {

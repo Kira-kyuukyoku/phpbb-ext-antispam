@@ -9,10 +9,10 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\domain\submission;
+namespace kirakyuukyoku\antispam\domain\submission;
 
-use kirakyuukyoku\altcha\domain\challenge\secret_key;
-use kirakyuukyoku\altcha\domain\setting\protection_settings;
+use kirakyuukyoku\antispam\domain\challenge\secret_key;
+use kirakyuukyoku\antispam\domain\setting\protection_settings;
 
 final readonly class honeypot_check implements submission_check
 {

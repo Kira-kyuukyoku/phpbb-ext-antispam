@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\domain\challenge;
+namespace kirakyuukyoku\antispam\domain\challenge;
 
 /** A well-formed answer sent by the browser. Only a proof_of_work can tell whether it is right. */
 final readonly class solution

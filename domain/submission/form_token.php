@@ -9,9 +9,9 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\domain\submission;
+namespace kirakyuukyoku\antispam\domain\submission;
 
-use kirakyuukyoku\altcha\domain\challenge\secret_key;
+use kirakyuukyoku\antispam\domain\challenge\secret_key;
 
 /** Tells when a form was displayed. Signed for one session: a script can neither backdate it nor share it. */
 final class form_token

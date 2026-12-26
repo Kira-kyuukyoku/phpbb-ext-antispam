@@ -1,6 +1,6 @@
 <?php
 
-namespace kirakyuukyoku\altcha\tests\functional;
+namespace kirakyuukyoku\antispam\tests\functional;
 
 use AltchaOrg\Altcha\Algorithm\Pbkdf2;
 use AltchaOrg\Altcha\Altcha;
@@ -12,11 +12,11 @@ use AltchaOrg\Altcha\SolveChallengeOptions;
 /** @group functional */
 class board_test extends \phpbb_functional_test_case
 {
-	private const CAPTCHA = 'kirakyuukyoku.altcha.captcha';
+	private const CAPTCHA = 'kirakyuukyoku.antispam.captcha';
 
 	protected static function setup_extensions()
 	{
-		return ['kirakyuukyoku/altcha'];
+		return ['kirakyuukyoku/antispam'];
 	}
 
 	public static function setUpBeforeClass(): void
@@ -28,7 +28,7 @@ class board_test extends \phpbb_functional_test_case
 	protected function setUp(): void
 	{
 		parent::setUp();
-		$this->add_lang_ext('kirakyuukyoku/altcha', ['common', 'acp']);
+		$this->add_lang_ext('kirakyuukyoku/antispam', ['common', 'acp']);
 		$this->add_lang(['common', 'acp/common', 'acp/board']);
 	}
 
@@ -59,7 +59,7 @@ class board_test extends \phpbb_functional_test_case
 		$crawler = self::submit($this->settings_form(), ['altcha_burst' => 0]);
 
 		$this->assertStringContainsString($this->lang('ACP_ALTCHA_INVALID_BURST'), $crawler->filter('.errorbox')->text());
-		$this->assertSame('10', $this->config('kk_altcha_burst'));
+		$this->assertSame('10', $this->config('kk_antispam_burst'));
 	}
 
 	/** @depends test_the_administrator_can_select_altcha */
@@ -68,7 +68,7 @@ class board_test extends \phpbb_functional_test_case
 		$crawler = self::submit($this->settings_form(), ['altcha_burst' => 50, 'form_token' => 'forged']);
 
 		$this->assertStringContainsString($this->lang('FORM_INVALID'), $crawler->filter('.errorbox')->text());
-		$this->assertSame('10', $this->config('kk_altcha_burst'));
+		$this->assertSame('10', $this->config('kk_antispam_burst'));
 	}
 
 	/** @depends test_the_administrator_can_select_altcha */
@@ -89,7 +89,7 @@ class board_test extends \phpbb_functional_test_case
 	public function test_a_member_cannot_switch_to_a_disposable_address_in_the_profile()
 	{
 		$this->login();
-		$this->add_lang_ext('kirakyuukyoku/altcha', 'common');
+		$this->add_lang_ext('kirakyuukyoku/antispam', 'common');
 		$page = self::request('GET', 'ucp.php?i=ucp_profile&mode=reg_details&sid=' . $this->sid);
 		sleep(1);
 
@@ -135,7 +135,7 @@ class board_test extends \phpbb_functional_test_case
 	/** @depends test_the_administrator_can_select_altcha */
 	public function test_one_proof_creates_one_account_even_with_simultaneous_requests()
 	{
-		$this->set_config('kk_altcha_complexity', 'low');
+		$this->set_config('kk_antispam_complexity', 'low');
 		$crawler = $this->registration_page();
 		$payload = $this->solve($this->challenge_of($crawler->filter('altcha-widget')));
 		sleep(4);
@@ -169,19 +169,19 @@ class board_test extends \phpbb_functional_test_case
 	/** @depends test_the_administrator_can_select_altcha */
 	public function test_registration_survives_the_extension_being_disabled_then_deleted()
 	{
-		$this->disable_ext('kirakyuukyoku/altcha');
+		$this->disable_ext('kirakyuukyoku/antispam');
 
 		$this->assertStringStartsWith('core.captcha.plugins.', $this->config('captcha_plugin'));
 		$crawler = $this->registration_page();
 		$this->assertCount(1, $crawler->filter('#username'));
 		$this->assertCount(0, $crawler->filter('altcha-widget'));
 
-		$this->delete_ext_data('kirakyuukyoku/altcha');
+		$this->delete_ext_data('kirakyuukyoku/antispam');
 
-		$this->assertNull($this->config('kk_altcha_key'));
+		$this->assertNull($this->config('kk_antispam_key'));
 		$tools = (new \phpbb\db\tools\factory())->get($this->get_db());
-		$this->assertFalse($tools->sql_table_exists('phpbb_kk_altcha_used'));
-		$this->assertFalse($tools->sql_table_exists('phpbb_kk_altcha_bucket'));
+		$this->assertFalse($tools->sql_table_exists('phpbb_kk_antispam_used'));
+		$this->assertFalse($tools->sql_table_exists('phpbb_kk_antispam_bucket'));
 	}
 
 	private function challenge_of($widget): array

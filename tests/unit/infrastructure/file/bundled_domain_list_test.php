@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\infrastructure\file;
+namespace kirakyuukyoku\antispam\tests\unit\infrastructure\file;
 
-use kirakyuukyoku\altcha\infrastructure\file\bundled_domain_list;
+use kirakyuukyoku\antispam\infrastructure\file\bundled_domain_list;
 use PHPUnit\Framework\TestCase;
 
 final class bundled_domain_list_test extends TestCase

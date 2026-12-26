@@ -7,14 +7,14 @@
  * @license GPL-2.0-only
  */
 
-namespace kirakyuukyoku\altcha;
+namespace kirakyuukyoku\antispam;
 
 /**
  * Written for old PHP versions on purpose: this file is what refuses them.
  */
 class ext extends \phpbb\extension\base
 {
-	const CAPTCHA = 'kirakyuukyoku.altcha.captcha';
+	const CAPTCHA = 'kirakyuukyoku.antispam.captcha';
 
 	/**
 	 * @return bool|array<int, string> true, or the reasons why the extension cannot be enabled
@@ -23,7 +23,7 @@ class ext extends \phpbb\extension\base
 	{
 		/** @var \phpbb\language\language $language */
 		$language = $this->container->get('language');
-		$language->add_lang('install', 'kirakyuukyoku/altcha');
+		$language->add_lang('install', 'kirakyuukyoku/antispam');
 
 		$errors = [];
 		if (PHP_VERSION_ID < 80400)

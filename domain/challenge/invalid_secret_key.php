@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\domain\challenge;
+namespace kirakyuukyoku\antispam\domain\challenge;
 
 final class invalid_secret_key extends \InvalidArgumentException
 {

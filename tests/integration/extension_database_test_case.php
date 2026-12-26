@@ -1,6 +1,6 @@
 <?php
 
-namespace kirakyuukyoku\altcha\tests\integration;
+namespace kirakyuukyoku\antispam\tests\integration;
 
 abstract class extension_database_test_case extends \phpbb_database_test_case
 {
@@ -15,7 +15,7 @@ abstract class extension_database_test_case extends \phpbb_database_test_case
 
 	protected static function setup_extensions()
 	{
-		return ['kirakyuukyoku/altcha'];
+		return ['kirakyuukyoku/antispam'];
 	}
 
 	public function getDataSet()
@@ -27,7 +27,7 @@ abstract class extension_database_test_case extends \phpbb_database_test_case
 	{
 		parent::setUp();
 		$this->db = $this->new_dbal();
-		$this->db->sql_query('DELETE FROM phpbb_kk_altcha_used');
-		$this->db->sql_query('DELETE FROM phpbb_kk_altcha_bucket');
+		$this->db->sql_query('DELETE FROM phpbb_kk_antispam_used');
+		$this->db->sql_query('DELETE FROM phpbb_kk_antispam_bucket');
 	}
 }

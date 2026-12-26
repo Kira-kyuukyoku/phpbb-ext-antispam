@@ -9,11 +9,11 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\captcha;
+namespace kirakyuukyoku\antispam\captcha;
 
-use kirakyuukyoku\altcha\application\challenge_limit_reached;
-use kirakyuukyoku\altcha\application\issue_challenge;
-use kirakyuukyoku\altcha\domain\throttle\client_address;
+use kirakyuukyoku\antispam\application\challenge_limit_reached;
+use kirakyuukyoku\antispam\application\issue_challenge;
+use kirakyuukyoku\antispam\domain\throttle\client_address;
 use phpbb\user;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;

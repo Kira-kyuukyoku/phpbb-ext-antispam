@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\fake;
+namespace kirakyuukyoku\antispam\tests\unit\fake;
 
-use kirakyuukyoku\altcha\domain\throttle\bucket_store;
-use kirakyuukyoku\altcha\domain\throttle\quota;
-use kirakyuukyoku\altcha\domain\throttle\token_bucket;
+use kirakyuukyoku\antispam\domain\throttle\bucket_store;
+use kirakyuukyoku\antispam\domain\throttle\quota;
+use kirakyuukyoku\antispam\domain\throttle\token_bucket;
 
 final class in_memory_bucket_store implements bucket_store
 {

@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\domain\throttle;
+namespace kirakyuukyoku\antispam\domain\throttle;
 
 final readonly class token_bucket
 {

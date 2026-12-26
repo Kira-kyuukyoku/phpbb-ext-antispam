@@ -9,11 +9,11 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\event;
+namespace kirakyuukyoku\antispam\event;
 
-use kirakyuukyoku\altcha\application\solved_captcha_store;
-use kirakyuukyoku\altcha\domain\submission\form_type;
-use kirakyuukyoku\altcha\ext;
+use kirakyuukyoku\antispam\application\solved_captcha_store;
+use kirakyuukyoku\antispam\domain\submission\form_type;
+use kirakyuukyoku\antispam\ext;
 use phpbb\config\config;
 use phpbb\event\data;
 use phpbb\language\language;
@@ -71,7 +71,7 @@ class single_use_listener implements EventSubscriberInterface
 		$captcha_id = $this->request->variable('confirm_id', '');
 		if (!$this->solved_captchas->claim($captcha_id, $this->user->session_id, $form))
 		{
-			$this->language->add_lang('common', 'kirakyuukyoku/altcha');
+			$this->language->add_lang('common', 'kirakyuukyoku/antispam');
 			trigger_error($this->language->lang('ALTCHA_ALREADY_USED'), E_USER_WARNING);
 		}
 	}

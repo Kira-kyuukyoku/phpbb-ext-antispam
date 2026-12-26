@@ -9,11 +9,11 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\infrastructure\database;
+namespace kirakyuukyoku\antispam\infrastructure\database;
 
-use kirakyuukyoku\altcha\domain\throttle\bucket_store;
-use kirakyuukyoku\altcha\domain\throttle\quota;
-use kirakyuukyoku\altcha\domain\throttle\token_bucket;
+use kirakyuukyoku\antispam\domain\throttle\bucket_store;
+use kirakyuukyoku\antispam\domain\throttle\quota;
+use kirakyuukyoku\antispam\domain\throttle\token_bucket;
 use phpbb\db\driver\driver_interface;
 
 final readonly class bucket_table implements bucket_store

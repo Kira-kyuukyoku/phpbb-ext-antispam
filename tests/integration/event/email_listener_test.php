@@ -1,13 +1,13 @@
 <?php
 
-namespace kirakyuukyoku\altcha\tests\integration\event;
+namespace kirakyuukyoku\antispam\tests\integration\event;
 
-use kirakyuukyoku\altcha\application\screen_email;
-use kirakyuukyoku\altcha\domain\email\disposable_email_policy;
-use kirakyuukyoku\altcha\event\email_listener;
-use kirakyuukyoku\altcha\infrastructure\config\config_settings_store;
-use kirakyuukyoku\altcha\infrastructure\file\bundled_domain_list;
-use kirakyuukyoku\altcha\tests\integration\english;
+use kirakyuukyoku\antispam\application\screen_email;
+use kirakyuukyoku\antispam\domain\email\disposable_email_policy;
+use kirakyuukyoku\antispam\event\email_listener;
+use kirakyuukyoku\antispam\infrastructure\config\config_settings_store;
+use kirakyuukyoku\antispam\infrastructure\file\bundled_domain_list;
+use kirakyuukyoku\antispam\tests\integration\english;
 
 class email_listener_test extends \phpbb_test_case
 {
@@ -77,13 +77,13 @@ class email_listener_test extends \phpbb_test_case
 		$user = $this->createMock('\phpbb\user');
 		$user->data = ['user_email' => $current_email];
 		$settings_store = new config_settings_store(new \phpbb\config\config([
-			'kk_altcha_key' => str_repeat('ab', 32),
-			'kk_altcha_complexity' => 'low',
-			'kk_altcha_lifetime' => 300,
-			'kk_altcha_minimum_delay' => 3,
-			'kk_altcha_burst' => 10,
-			'kk_altcha_refill' => 5,
-			'kk_altcha_block_disposable' => 1,
+			'kk_antispam_key' => str_repeat('ab', 32),
+			'kk_antispam_complexity' => 'low',
+			'kk_antispam_lifetime' => 300,
+			'kk_antispam_minimum_delay' => 3,
+			'kk_antispam_burst' => 10,
+			'kk_antispam_refill' => 5,
+			'kk_antispam_block_disposable' => 1,
 		]));
 		$policy = new disposable_email_policy(new bundled_domain_list());
 

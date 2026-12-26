@@ -1,11 +1,11 @@
 <?php
 
-namespace kirakyuukyoku\altcha\tests\integration\infrastructure;
+namespace kirakyuukyoku\antispam\tests\integration\infrastructure;
 
-use kirakyuukyoku\altcha\domain\throttle\quota;
-use kirakyuukyoku\altcha\domain\throttle\token_bucket;
-use kirakyuukyoku\altcha\infrastructure\database\bucket_table;
-use kirakyuukyoku\altcha\tests\integration\extension_database_test_case;
+use kirakyuukyoku\antispam\domain\throttle\quota;
+use kirakyuukyoku\antispam\domain\throttle\token_bucket;
+use kirakyuukyoku\antispam\infrastructure\database\bucket_table;
+use kirakyuukyoku\antispam\tests\integration\extension_database_test_case;
 
 class bucket_table_test extends extension_database_test_case
 {
@@ -15,7 +15,7 @@ class bucket_table_test extends extension_database_test_case
 	protected function setUp(): void
 	{
 		parent::setUp();
-		$this->table = new bucket_table($this->db, 'phpbb_kk_altcha_bucket');
+		$this->table = new bucket_table($this->db, 'phpbb_kk_antispam_bucket');
 	}
 
 	public function test_an_unknown_client_starts_with_a_full_bucket()

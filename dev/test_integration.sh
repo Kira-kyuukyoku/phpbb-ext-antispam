@@ -3,7 +3,7 @@
 # On SQLite, unless PHPBB_TEST_DBMS and phpBB's other PHPBB_TEST_* variables name another database.
 set -e
 suite=${1:?integration or functional}
-extension=.cache/phpbb/phpBB/ext/kirakyuukyoku/altcha
+extension=.cache/phpbb/phpBB/ext/kirakyuukyoku/antispam
 rm -rf "$extension" && mkdir -p "$extension"
 # Copied rather than linked: the test configuration climbs up to phpBB through relative paths.
 tar -c --exclude=./.cache --exclude=./.git --exclude=./vendor --exclude=./.superpowers . | tar -x -C "$extension"
@@ -19,4 +19,4 @@ if [ "$suite" = functional ]; then
 	PHP_CLI_SERVER_WORKERS=8 php -S 127.0.0.1:8080 -t phpBB > /tmp/server.log 2>&1 &
 	trap "kill $!" EXIT
 fi
-phpBB/vendor/bin/phpunit -c phpBB/ext/kirakyuukyoku/altcha/phpunit.xml.dist --testsuite "$suite"
+phpBB/vendor/bin/phpunit -c phpBB/ext/kirakyuukyoku/antispam/phpunit.xml.dist --testsuite "$suite"

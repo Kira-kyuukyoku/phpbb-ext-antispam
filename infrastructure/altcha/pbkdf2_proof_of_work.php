@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\infrastructure\altcha;
+namespace kirakyuukyoku\antispam\infrastructure\altcha;
 
 use AltchaOrg\Altcha\Algorithm\Pbkdf2;
 use AltchaOrg\Altcha\Altcha;
@@ -19,10 +19,10 @@ use AltchaOrg\Altcha\CreateChallengeOptions;
 use AltchaOrg\Altcha\Payload;
 use AltchaOrg\Altcha\Solution as altcha_solution;
 use AltchaOrg\Altcha\VerifySolutionOptions;
-use kirakyuukyoku\altcha\domain\challenge\complexity;
-use kirakyuukyoku\altcha\domain\challenge\proof_of_work;
-use kirakyuukyoku\altcha\domain\challenge\secret_key;
-use kirakyuukyoku\altcha\domain\challenge\solution;
+use kirakyuukyoku\antispam\domain\challenge\complexity;
+use kirakyuukyoku\antispam\domain\challenge\proof_of_work;
+use kirakyuukyoku\antispam\domain\challenge\secret_key;
+use kirakyuukyoku\antispam\domain\challenge\solution;
 
 final readonly class pbkdf2_proof_of_work implements proof_of_work
 {

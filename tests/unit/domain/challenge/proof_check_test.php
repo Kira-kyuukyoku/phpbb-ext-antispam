@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\domain\challenge;
+namespace kirakyuukyoku\antispam\tests\unit\domain\challenge;
 
-use kirakyuukyoku\altcha\domain\challenge\proof_check;
-use kirakyuukyoku\altcha\domain\submission\verdict;
-use kirakyuukyoku\altcha\tests\unit\fake\in_memory_used_challenge_store;
-use kirakyuukyoku\altcha\tests\unit\fake\scripted_proof_of_work;
-use kirakyuukyoku\altcha\tests\unit\fake\settings;
-use kirakyuukyoku\altcha\tests\unit\fake\submissions;
+use kirakyuukyoku\antispam\domain\challenge\proof_check;
+use kirakyuukyoku\antispam\domain\submission\verdict;
+use kirakyuukyoku\antispam\tests\unit\fake\in_memory_used_challenge_store;
+use kirakyuukyoku\antispam\tests\unit\fake\scripted_proof_of_work;
+use kirakyuukyoku\antispam\tests\unit\fake\settings;
+use kirakyuukyoku\antispam\tests\unit\fake\submissions;
 use PHPUnit\Framework\TestCase;
 
 final class proof_check_test extends TestCase

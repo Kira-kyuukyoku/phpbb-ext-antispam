@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\application;
+namespace kirakyuukyoku\antispam\tests\unit\application;
 
-use kirakyuukyoku\altcha\application\challenge_limit_reached;
-use kirakyuukyoku\altcha\application\issue_challenge;
-use kirakyuukyoku\altcha\domain\throttle\client_address;
-use kirakyuukyoku\altcha\domain\throttle\throttle;
-use kirakyuukyoku\altcha\tests\unit\fake\fixed_settings_store;
-use kirakyuukyoku\altcha\tests\unit\fake\in_memory_bucket_store;
-use kirakyuukyoku\altcha\tests\unit\fake\scripted_proof_of_work;
-use kirakyuukyoku\altcha\tests\unit\fake\settings;
-use kirakyuukyoku\altcha\tests\unit\fake\submissions;
+use kirakyuukyoku\antispam\application\challenge_limit_reached;
+use kirakyuukyoku\antispam\application\issue_challenge;
+use kirakyuukyoku\antispam\domain\throttle\client_address;
+use kirakyuukyoku\antispam\domain\throttle\throttle;
+use kirakyuukyoku\antispam\tests\unit\fake\fixed_settings_store;
+use kirakyuukyoku\antispam\tests\unit\fake\in_memory_bucket_store;
+use kirakyuukyoku\antispam\tests\unit\fake\scripted_proof_of_work;
+use kirakyuukyoku\antispam\tests\unit\fake\settings;
+use kirakyuukyoku\antispam\tests\unit\fake\submissions;
 use PHPUnit\Framework\TestCase;
 
 final class issue_challenge_test extends TestCase

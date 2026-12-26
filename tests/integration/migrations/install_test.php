@@ -1,10 +1,10 @@
 <?php
 
-namespace kirakyuukyoku\altcha\tests\integration\migrations;
+namespace kirakyuukyoku\antispam\tests\integration\migrations;
 
-use kirakyuukyoku\altcha\domain\challenge\complexity;
-use kirakyuukyoku\altcha\infrastructure\config\config_settings_store;
-use kirakyuukyoku\altcha\migrations\install_settings;
+use kirakyuukyoku\antispam\domain\challenge\complexity;
+use kirakyuukyoku\antispam\infrastructure\config\config_settings_store;
+use kirakyuukyoku\antispam\migrations\install_settings;
 
 class install_test extends \phpbb_test_case
 {
@@ -22,7 +22,7 @@ class install_test extends \phpbb_test_case
 
 	public function test_each_forum_gets_its_own_key()
 	{
-		$this->assertNotSame($this->installed_config()['kk_altcha_key'], $this->installed_config()['kk_altcha_key']);
+		$this->assertNotSame($this->installed_config()['kk_antispam_key'], $this->installed_config()['kk_antispam_key']);
 	}
 
 	private function installed_config(): \phpbb\config\config

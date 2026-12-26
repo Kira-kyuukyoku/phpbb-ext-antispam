@@ -9,9 +9,9 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\infrastructure\database;
+namespace kirakyuukyoku\antispam\infrastructure\database;
 
-use kirakyuukyoku\altcha\domain\challenge\used_challenge_store;
+use kirakyuukyoku\antispam\domain\challenge\used_challenge_store;
 use phpbb\db\driver\driver_interface;
 
 final readonly class used_challenge_table implements used_challenge_store

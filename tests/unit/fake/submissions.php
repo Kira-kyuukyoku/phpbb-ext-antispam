@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\fake;
+namespace kirakyuukyoku\antispam\tests\unit\fake;
 
-use kirakyuukyoku\altcha\domain\submission\form_type;
-use kirakyuukyoku\altcha\domain\submission\submission;
-use kirakyuukyoku\altcha\domain\throttle\client_address;
+use kirakyuukyoku\antispam\domain\submission\form_type;
+use kirakyuukyoku\antispam\domain\submission\submission;
+use kirakyuukyoku\antispam\domain\throttle\client_address;
 
 final class submissions
 {

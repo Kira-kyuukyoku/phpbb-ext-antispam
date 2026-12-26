@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\infrastructure\altcha;
+namespace kirakyuukyoku\antispam\tests\unit\infrastructure\altcha;
 
 use AltchaOrg\Altcha\Algorithm\Pbkdf2;
 use AltchaOrg\Altcha\Altcha;
 use AltchaOrg\Altcha\Challenge;
 use AltchaOrg\Altcha\ChallengeParameters;
 use AltchaOrg\Altcha\SolveChallengeOptions;
-use kirakyuukyoku\altcha\domain\challenge\complexity;
-use kirakyuukyoku\altcha\domain\challenge\secret_key;
-use kirakyuukyoku\altcha\domain\challenge\solution;
-use kirakyuukyoku\altcha\infrastructure\altcha\pbkdf2_proof_of_work;
+use kirakyuukyoku\antispam\domain\challenge\complexity;
+use kirakyuukyoku\antispam\domain\challenge\secret_key;
+use kirakyuukyoku\antispam\domain\challenge\solution;
+use kirakyuukyoku\antispam\infrastructure\altcha\pbkdf2_proof_of_work;
 use PHPUnit\Framework\TestCase;
 
 final class pbkdf2_proof_of_work_test extends TestCase

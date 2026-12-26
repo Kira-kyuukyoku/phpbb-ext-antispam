@@ -9,9 +9,9 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\event;
+namespace kirakyuukyoku\antispam\event;
 
-use kirakyuukyoku\altcha\application\screen_email;
+use kirakyuukyoku\antispam\application\screen_email;
 use phpbb\event\data;
 use phpbb\language\language;
 use phpbb\user;
@@ -57,7 +57,7 @@ class email_listener implements EventSubscriberInterface
 			return;
 		}
 
-		$this->language->add_lang('common', 'kirakyuukyoku/altcha');
+		$this->language->add_lang('common', 'kirakyuukyoku/antispam');
 		$event['error'] = [...$form['error'], $this->language->lang('ALTCHA_DISPOSABLE_EMAIL')];
 	}
 }

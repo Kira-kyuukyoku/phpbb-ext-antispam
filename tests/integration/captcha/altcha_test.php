@@ -1,22 +1,22 @@
 <?php
 
-namespace kirakyuukyoku\altcha\tests\integration\captcha;
+namespace kirakyuukyoku\antispam\tests\integration\captcha;
 
-use kirakyuukyoku\altcha\application\guard_submission;
-use kirakyuukyoku\altcha\captcha\altcha;
-use kirakyuukyoku\altcha\captcha\challenge_response;
-use kirakyuukyoku\altcha\captcha\settings_page;
-use kirakyuukyoku\altcha\domain\challenge\secret_key;
-use kirakyuukyoku\altcha\domain\setting\protection_settings;
-use kirakyuukyoku\altcha\domain\submission\form_token;
-use kirakyuukyoku\altcha\domain\submission\form_type;
-use kirakyuukyoku\altcha\domain\submission\honeypot_check;
-use kirakyuukyoku\altcha\domain\submission\submission;
-use kirakyuukyoku\altcha\domain\submission\submission_check;
-use kirakyuukyoku\altcha\domain\submission\verdict;
-use kirakyuukyoku\altcha\infrastructure\config\config_settings_store;
-use kirakyuukyoku\altcha\tests\integration\english;
-use kirakyuukyoku\altcha\tests\integration\extension_database_test_case;
+use kirakyuukyoku\antispam\application\guard_submission;
+use kirakyuukyoku\antispam\captcha\altcha;
+use kirakyuukyoku\antispam\captcha\challenge_response;
+use kirakyuukyoku\antispam\captcha\settings_page;
+use kirakyuukyoku\antispam\domain\challenge\secret_key;
+use kirakyuukyoku\antispam\domain\setting\protection_settings;
+use kirakyuukyoku\antispam\domain\submission\form_token;
+use kirakyuukyoku\antispam\domain\submission\form_type;
+use kirakyuukyoku\antispam\domain\submission\honeypot_check;
+use kirakyuukyoku\antispam\domain\submission\submission;
+use kirakyuukyoku\antispam\domain\submission\submission_check;
+use kirakyuukyoku\antispam\domain\submission\verdict;
+use kirakyuukyoku\antispam\infrastructure\config\config_settings_store;
+use kirakyuukyoku\antispam\tests\integration\english;
+use kirakyuukyoku\antispam\tests\integration\extension_database_test_case;
 
 class altcha_test extends extension_database_test_case
 {
@@ -57,7 +57,7 @@ class altcha_test extends extension_database_test_case
 
 		$this->assertStringContainsString($message, $captcha->validate());
 		$this->assertFalse($captcha->is_solved());
-		$this->assertSame('@kirakyuukyoku_altcha/captcha_altcha.html', $captcha->get_template());
+		$this->assertSame('@kirakyuukyoku_antispam/captcha_altcha.html', $captcha->get_template());
 	}
 
 	public static function refusals(): array
@@ -121,13 +121,13 @@ class altcha_test extends extension_database_test_case
 		$phpbb_dispatcher = new \phpbb_mock_event_dispatcher();
 		$request = new \phpbb_mock_request([], $post);
 		$config = new \phpbb\config\config([
-			'kk_altcha_key' => self::KEY,
-			'kk_altcha_complexity' => 'low',
-			'kk_altcha_lifetime' => 300,
-			'kk_altcha_minimum_delay' => 3,
-			'kk_altcha_burst' => 10,
-			'kk_altcha_refill' => 5,
-			'kk_altcha_block_disposable' => 1,
+			'kk_antispam_key' => self::KEY,
+			'kk_antispam_complexity' => 'low',
+			'kk_antispam_lifetime' => 300,
+			'kk_antispam_minimum_delay' => 3,
+			'kk_antispam_burst' => 10,
+			'kk_antispam_refill' => 5,
+			'kk_antispam_block_disposable' => 1,
 			'confirm_refresh' => 0,
 			'contact_admin_form_enable' => 0,
 			'board_contact' => 'admin@example.com',

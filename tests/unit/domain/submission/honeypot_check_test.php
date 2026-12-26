@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\domain\submission;
+namespace kirakyuukyoku\antispam\tests\unit\domain\submission;
 
-use kirakyuukyoku\altcha\domain\challenge\secret_key;
-use kirakyuukyoku\altcha\domain\submission\honeypot_check;
-use kirakyuukyoku\altcha\domain\submission\verdict;
-use kirakyuukyoku\altcha\tests\unit\fake\settings;
-use kirakyuukyoku\altcha\tests\unit\fake\submissions;
+use kirakyuukyoku\antispam\domain\challenge\secret_key;
+use kirakyuukyoku\antispam\domain\submission\honeypot_check;
+use kirakyuukyoku\antispam\domain\submission\verdict;
+use kirakyuukyoku\antispam\tests\unit\fake\settings;
+use kirakyuukyoku\antispam\tests\unit\fake\submissions;
 use PHPUnit\Framework\TestCase;
 
 final class honeypot_check_test extends TestCase

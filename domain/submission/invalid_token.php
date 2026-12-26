@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\domain\submission;
+namespace kirakyuukyoku\antispam\domain\submission;
 
 final class invalid_token extends \InvalidArgumentException
 {

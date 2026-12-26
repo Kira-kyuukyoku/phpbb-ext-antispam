@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\fake;
+namespace kirakyuukyoku\antispam\tests\unit\fake;
 
-use kirakyuukyoku\altcha\domain\challenge\complexity;
-use kirakyuukyoku\altcha\domain\challenge\proof_of_work;
-use kirakyuukyoku\altcha\domain\challenge\secret_key;
-use kirakyuukyoku\altcha\domain\challenge\solution;
+use kirakyuukyoku\antispam\domain\challenge\complexity;
+use kirakyuukyoku\antispam\domain\challenge\proof_of_work;
+use kirakyuukyoku\antispam\domain\challenge\secret_key;
+use kirakyuukyoku\antispam\domain\challenge\solution;
 
 /** Accepts the counter 7 only. */
 final class scripted_proof_of_work implements proof_of_work

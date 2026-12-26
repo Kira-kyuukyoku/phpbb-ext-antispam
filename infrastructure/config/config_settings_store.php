@@ -9,15 +9,15 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\infrastructure\config;
+namespace kirakyuukyoku\antispam\infrastructure\config;
 
-use kirakyuukyoku\altcha\application\settings_store;
-use kirakyuukyoku\altcha\domain\challenge\complexity;
-use kirakyuukyoku\altcha\domain\challenge\lifetime;
-use kirakyuukyoku\altcha\domain\challenge\secret_key;
-use kirakyuukyoku\altcha\domain\setting\protection_settings;
-use kirakyuukyoku\altcha\domain\submission\minimum_delay;
-use kirakyuukyoku\altcha\domain\throttle\quota;
+use kirakyuukyoku\antispam\application\settings_store;
+use kirakyuukyoku\antispam\domain\challenge\complexity;
+use kirakyuukyoku\antispam\domain\challenge\lifetime;
+use kirakyuukyoku\antispam\domain\challenge\secret_key;
+use kirakyuukyoku\antispam\domain\setting\protection_settings;
+use kirakyuukyoku\antispam\domain\submission\minimum_delay;
+use kirakyuukyoku\antispam\domain\throttle\quota;
 use phpbb\config\config;
 
 final readonly class config_settings_store implements settings_store
@@ -51,12 +51,12 @@ final readonly class config_settings_store implements settings_store
 		];
 		foreach ($values as $name => $value)
 		{
-			$this->config->set('kk_altcha_' . $name, (string) $value);
+			$this->config->set('kk_antispam_' . $name, (string) $value);
 		}
 	}
 
 	private function text(string $name): string
 	{
-		return (string) $this->config['kk_altcha_' . $name];
+		return (string) $this->config['kk_antispam_' . $name];
 	}
 }

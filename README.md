@@ -25,7 +25,7 @@ It stops automated registrations. It does not stop a human paid to post spam: co
 
 ## Installation
 
-1. Download the release archive and extract it into `ext/`, to get `ext/kirakyuukyoku/altcha/`. A plain copy of the repository lacks the `vendor/` directory: run `composer install --no-dev` in it.
+1. Download the release archive and extract it into `ext/`, to get `ext/kirakyuukyoku/antispam/`. A plain copy of the repository lacks the `vendor/` directory: run `composer install --no-dev` in it.
 2. *Customise → Manage extensions → Anti-Spam Guard (with ALTCHA) → Enable*.
 3. *General → Spambot countermeasures*: select **Anti-Spam Guard (with ALTCHA)**, submit. **Configure** opens its settings.
 4. Open the registration form in a private window and check that the box gets ticked.
@@ -39,7 +39,7 @@ Disabling the extension selects phpBB's image captcha again, so that registratio
 
 ### Content security policy
 
-Nothing is loaded from another site. The calculation runs in `ext/kirakyuukyoku/altcha/styles/all/template/js/pbkdf2.js`, so `worker-src 'self'` is enough; `blob:` is not needed. The widget sets inline styles.
+Nothing is loaded from another site. The calculation runs in `ext/kirakyuukyoku/antispam/styles/all/template/js/pbkdf2.js`, so `worker-src 'self'` is enough; `blob:` is not needed. The widget sets inline styles.
 
 ## Privacy
 

@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\domain\setting;
+namespace kirakyuukyoku\antispam\domain\setting;
 
 final class bounded
 {

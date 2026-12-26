@@ -9,11 +9,11 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\application;
+namespace kirakyuukyoku\antispam\application;
 
-use kirakyuukyoku\altcha\domain\challenge\used_challenge_store;
-use kirakyuukyoku\altcha\domain\throttle\bucket_store;
-use kirakyuukyoku\altcha\domain\throttle\quota;
+use kirakyuukyoku\antispam\domain\challenge\used_challenge_store;
+use kirakyuukyoku\antispam\domain\throttle\bucket_store;
+use kirakyuukyoku\antispam\domain\throttle\quota;
 
 final readonly class purge_expired
 {

@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\domain\setting;
+namespace kirakyuukyoku\antispam\domain\setting;
 
 enum setting_name: string
 {

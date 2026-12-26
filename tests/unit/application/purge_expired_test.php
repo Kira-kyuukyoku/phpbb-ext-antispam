@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\application;
+namespace kirakyuukyoku\antispam\tests\unit\application;
 
-use kirakyuukyoku\altcha\application\purge_expired;
-use kirakyuukyoku\altcha\domain\throttle\token_bucket;
-use kirakyuukyoku\altcha\tests\unit\fake\in_memory_bucket_store;
-use kirakyuukyoku\altcha\tests\unit\fake\in_memory_used_challenge_store;
-use kirakyuukyoku\altcha\tests\unit\fake\submissions;
+use kirakyuukyoku\antispam\application\purge_expired;
+use kirakyuukyoku\antispam\domain\throttle\token_bucket;
+use kirakyuukyoku\antispam\tests\unit\fake\in_memory_bucket_store;
+use kirakyuukyoku\antispam\tests\unit\fake\in_memory_used_challenge_store;
+use kirakyuukyoku\antispam\tests\unit\fake\submissions;
 use PHPUnit\Framework\TestCase;
 
 final class purge_expired_test extends TestCase

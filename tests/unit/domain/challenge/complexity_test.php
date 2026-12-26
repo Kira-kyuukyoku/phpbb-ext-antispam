@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\domain\challenge;
+namespace kirakyuukyoku\antispam\tests\unit\domain\challenge;
 
-use kirakyuukyoku\altcha\domain\challenge\complexity;
+use kirakyuukyoku\antispam\domain\challenge\complexity;
 use PHPUnit\Framework\TestCase;
 
 final class complexity_test extends TestCase

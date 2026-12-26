@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\captcha;
+namespace kirakyuukyoku\antispam\captcha;
 
 use phpbb\request\request_interface;
 use phpbb\user;

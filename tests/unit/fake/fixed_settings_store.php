@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\fake;
+namespace kirakyuukyoku\antispam\tests\unit\fake;
 
-use kirakyuukyoku\altcha\application\settings_store;
-use kirakyuukyoku\altcha\domain\setting\protection_settings;
+use kirakyuukyoku\antispam\application\settings_store;
+use kirakyuukyoku\antispam\domain\setting\protection_settings;
 
 final class fixed_settings_store implements settings_store
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\domain\challenge;
+namespace kirakyuukyoku\antispam\tests\unit\domain\challenge;
 
-use kirakyuukyoku\altcha\domain\challenge\invalid_secret_key;
-use kirakyuukyoku\altcha\domain\challenge\secret_key;
+use kirakyuukyoku\antispam\domain\challenge\invalid_secret_key;
+use kirakyuukyoku\antispam\domain\challenge\secret_key;
 use PHPUnit\Framework\TestCase;
 
 final class secret_key_test extends TestCase

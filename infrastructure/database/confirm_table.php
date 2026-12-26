@@ -9,10 +9,10 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\infrastructure\database;
+namespace kirakyuukyoku\antispam\infrastructure\database;
 
-use kirakyuukyoku\altcha\application\solved_captcha_store;
-use kirakyuukyoku\altcha\domain\submission\form_type;
+use kirakyuukyoku\antispam\application\solved_captcha_store;
+use kirakyuukyoku\antispam\domain\submission\form_type;
 use phpbb\db\driver\driver_interface;
 
 /** phpBB's own table: one row for each captcha being shown. */

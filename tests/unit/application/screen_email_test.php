@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\application;
+namespace kirakyuukyoku\antispam\tests\unit\application;
 
-use kirakyuukyoku\altcha\application\screen_email;
-use kirakyuukyoku\altcha\domain\email\disposable_domain_list;
-use kirakyuukyoku\altcha\domain\email\disposable_email_policy;
-use kirakyuukyoku\altcha\tests\unit\fake\fixed_settings_store;
-use kirakyuukyoku\altcha\tests\unit\fake\settings;
+use kirakyuukyoku\antispam\application\screen_email;
+use kirakyuukyoku\antispam\domain\email\disposable_domain_list;
+use kirakyuukyoku\antispam\domain\email\disposable_email_policy;
+use kirakyuukyoku\antispam\tests\unit\fake\fixed_settings_store;
+use kirakyuukyoku\antispam\tests\unit\fake\settings;
 use PHPUnit\Framework\TestCase;
 
 final class screen_email_test extends TestCase

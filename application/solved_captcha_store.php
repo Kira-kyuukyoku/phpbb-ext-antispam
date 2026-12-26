@@ -9,9 +9,9 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\application;
+namespace kirakyuukyoku\antispam\application;
 
-use kirakyuukyoku\altcha\domain\submission\form_type;
+use kirakyuukyoku\antispam\domain\submission\form_type;
 
 /** phpBB keeps a captcha solved until the form succeeds: whoever claims it is the only one to use it. */
 interface solved_captcha_store

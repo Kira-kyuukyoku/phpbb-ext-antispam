@@ -9,11 +9,11 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\domain\throttle;
+namespace kirakyuukyoku\antispam\domain\throttle;
 
-use kirakyuukyoku\altcha\domain\setting\bounded;
-use kirakyuukyoku\altcha\domain\setting\invalid_setting;
-use kirakyuukyoku\altcha\domain\setting\setting_name;
+use kirakyuukyoku\antispam\domain\setting\bounded;
+use kirakyuukyoku\antispam\domain\setting\invalid_setting;
+use kirakyuukyoku\antispam\domain\setting\setting_name;
 
 final readonly class quota
 {

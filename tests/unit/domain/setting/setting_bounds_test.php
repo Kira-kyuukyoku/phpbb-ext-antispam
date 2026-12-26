@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\tests\unit\domain\setting;
+namespace kirakyuukyoku\antispam\tests\unit\domain\setting;
 
-use kirakyuukyoku\altcha\domain\challenge\lifetime;
-use kirakyuukyoku\altcha\domain\setting\invalid_setting;
-use kirakyuukyoku\altcha\domain\setting\setting_name;
-use kirakyuukyoku\altcha\domain\submission\minimum_delay;
-use kirakyuukyoku\altcha\domain\throttle\quota;
+use kirakyuukyoku\antispam\domain\challenge\lifetime;
+use kirakyuukyoku\antispam\domain\setting\invalid_setting;
+use kirakyuukyoku\antispam\domain\setting\setting_name;
+use kirakyuukyoku\antispam\domain\submission\minimum_delay;
+use kirakyuukyoku\antispam\domain\throttle\quota;
 use PHPUnit\Framework\TestCase;
 
 final class setting_bounds_test extends TestCase

@@ -9,9 +9,9 @@
 
 declare(strict_types=1);
 
-namespace kirakyuukyoku\altcha\domain\submission;
+namespace kirakyuukyoku\antispam\domain\submission;
 
-use kirakyuukyoku\altcha\domain\throttle\client_address;
+use kirakyuukyoku\antispam\domain\throttle\client_address;
 
 final readonly class submission
 {
