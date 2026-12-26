@@ -1,0 +1,73 @@
+# ALTCHA for phpBB
+
+Protects the forms of a phpBB 3.3 board against spam with [ALTCHA](https://altcha.org/): the visitor's browser solves a small calculation in the background. No puzzle, no third-party service, no tracking.
+
+This is an independent extension, not affiliated with ALTCHA or phpBB.
+
+## What it does
+
+| Protection | Where | Default |
+|---|---|---|
+| Signed calculation, valid for a limited time and usable once | Every form where phpBB asks for a captcha: registration, login after several failures, guest posts, reports | Low difficulty, 5 minutes |
+| Trap field, invisible to visitors | Same forms | On |
+| Minimum time to fill in the form | Registration | 3 seconds |
+| Disposable e-mail addresses refused (12,700 domains, shipped with the extension) | Registration | On |
+| Limit per IP address | Same forms, and requests for a calculation | 10 attempts, 5 regained per minute |
+
+It stops automated registrations. It does not stop a human paid to post spam: combine it with phpBB's own settings (see below).
+
+## Requirements
+
+- phpBB 3.3, PHP 8.4 or later
+- **HTTPS**: browsers only allow the calculation over HTTPS, or on `localhost`
+- JavaScript in the visitor's browser
+
+## Installation
+
+1. Download the release archive and extract it into `ext/`, to get `ext/kirakyuukyoku/altcha/`. A plain copy of the repository lacks the `vendor/` directory: run `composer install --no-dev` in it.
+2. *Customise → Manage extensions → ALTCHA → Enable*.
+3. *General → Spambot countermeasures*: select **ALTCHA**, submit. **Configure** opens its settings.
+4. Open the registration form in a private window and check that the box gets ticked.
+
+If you enable the extension from the command line, purge the cache afterwards.
+
+Disabling the extension selects phpBB's image captcha again, so that registration keeps working. *Delete data* removes its tables and settings.
+
+### Recommended phpBB settings
+
+- *User registration settings*: account activation by e-mail; new member post limit of 1, so that the first message waits for a moderator.
+- If your board is behind a proxy or a CDN, make sure PHP receives the visitor's address. Private addresses are never limited, because every visitor would share the same quota.
+
+### Content security policy
+
+Nothing is loaded from another site. The calculation runs in `ext/kirakyuukyoku/altcha/styles/all/template/js/pbkdf2.js`, so `worker-src 'self'` is enough; `blob:` is not needed. The widget sets inline styles.
+
+## Privacy
+
+IP addresses are stored only as a fingerprint signed with the board's secret key, and erased within a day or so by phpBB's cron. No cookie is added and nothing is sent to a third party.
+
+## Known limits
+
+- A visitor whose clock is wrong by more than the validity of a calculation sees it expire at once.
+- The disposable address check applies to registration, not to a later change of address in the profile.
+
+## Development
+
+Docker is the only requirement.
+
+```sh
+make install      # image, dependencies, git hooks
+make quality      # coding standard, static analysis, layers, Rector, unit tests
+make integration  # database and phpBB adapters, on SQLite
+make functional   # a disposable board: administration, registration, disabling
+make infection    # mutation testing
+make epv          # builds the archive and runs phpBB's pre-validator
+```
+
+`domain/` holds the rules and depends on nothing. `application/` holds the use cases. `infrastructure/` implements the domain's interfaces with phpBB and the ALTCHA library. `captcha/`, `controller/`, `cron/`, `event/` and `migrations/` are what phpBB calls. Deptrac enforces these directions.
+
+`sh dev/update_widget.sh <version>` updates the widget, `sh dev/update_disposable_domains.sh` the list of domains.
+
+## Licence
+
+[GPL-2.0-only](license.txt). Bundled: the [ALTCHA widget](https://github.com/altcha-org/altcha) and [PHP library](https://github.com/altcha-org/altcha-lib-php) (MIT), the [disposable e-mail domains](https://github.com/disposable-email-domains/disposable-email-domains) list (CC0 1.0).

@@ -11,7 +11,7 @@
 	beStrictAboutOutputDuringTests="true">
 	<testsuites>
 		<testsuite name="unit">
-			<directory suffix="_test.php">tests/unit</directory>
+			<directory suffix="_test.php">../../tests/unit</directory>
 		</testsuite>
 	</testsuites>
 	<source>
