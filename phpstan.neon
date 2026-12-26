@@ -1,0 +1,8 @@
+parameters:
+    level: 10
+    tmpDir: .cache/phpstan
+    paths:
+        - domain
+        - application
+        - infrastructure
+        - tests/unit

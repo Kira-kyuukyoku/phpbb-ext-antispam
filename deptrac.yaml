@@ -1,0 +1,18 @@
+deptrac:
+    cache_file: .cache/deptrac.cache
+    paths: [./domain, ./application, ./infrastructure]
+    layers:
+        - name: Domain
+          collectors: [{ type: directory, value: '/domain/.*' }]
+        - name: Application
+          collectors: [{ type: directory, value: '/application/.*' }]
+        - name: Infrastructure
+          collectors: [{ type: directory, value: '/infrastructure/.*' }]
+        - name: Phpbb
+          collectors: [{ type: classLike, value: '^phpbb\\.*' }]
+        - name: AltchaLibrary
+          collectors: [{ type: classLike, value: '^AltchaOrg\\.*' }]
+    ruleset:
+        Domain: ~
+        Application: [Domain]
+        Infrastructure: [Domain, Application, Phpbb, AltchaLibrary]

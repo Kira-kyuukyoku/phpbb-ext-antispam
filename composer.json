@@ -1,0 +1,59 @@
+{
+	"name": "kirakyuukyoku/altcha",
+	"type": "phpbb-extension",
+	"description": "Self-hosted ALTCHA proof-of-work CAPTCHA for phpBB, without any third-party service.",
+	"homepage": "https://github.com/Kira-kyuukyoku/phpbb-ext-altcha",
+	"version": "1.0.0-dev",
+	"time": "2026-12-26",
+	"keywords": ["phpbb", "extension", "captcha", "altcha", "anti-spam", "privacy", "gdpr"],
+	"license": "GPL-2.0-only",
+	"authors": [
+		{
+			"name": "Kira-kyuukyoku",
+			"homepage": "https://www.nekoro.fr/",
+			"role": "Developer"
+		}
+	],
+	"require": {
+		"php": ">=8.4",
+		"altcha-org/altcha": "^2.5"
+	},
+	"require-dev": {
+		"deptrac/deptrac": "^4.7",
+		"infection/infection": "^0.35",
+		"phpstan/phpstan": "^2.4",
+		"phpunit/phpunit": "^13.5",
+		"rector/rector": "^2.9",
+		"roave/security-advisories": "dev-latest",
+		"squizlabs/php_codesniffer": "^4.0"
+	},
+	"autoload": {
+		"psr-4": {
+			"kirakyuukyoku\\altcha\\": ""
+		},
+		"exclude-from-classmap": ["tests/", "dev/"]
+	},
+	"scripts": {
+		"test": "phpunit -c phpunit.unit.xml",
+		"stan": "phpstan analyse --no-progress --memory-limit=1G",
+		"cs": "phpcs",
+		"cs-fix": "phpcbf",
+		"rector": "rector process --dry-run",
+		"rector-fix": "rector process",
+		"deptrac": "deptrac analyse --no-progress",
+		"infection": "infection --threads=max --no-progress",
+		"quality": "sh dev/check.sh"
+	},
+	"config": {
+		"sort-packages": true,
+		"allow-plugins": {
+			"infection/extension-installer": false
+		}
+	},
+	"extra": {
+		"display-name": "ALTCHA",
+		"soft-require": {
+			"phpbb/phpbb": ">=3.3.0,<4.0.0@dev"
+		}
+	}
+}

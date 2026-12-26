@@ -1,0 +1,4 @@
+#!/bin/sh
+# Installed by `make hooks`.
+set -e
+make --no-print-directory quality

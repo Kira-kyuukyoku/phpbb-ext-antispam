@@ -1,0 +1,6 @@
+{
+    source: { directories: ["domain", "application"] },
+    phpUnit: { configDir: "dev/infection" },
+    tmpDir: ".cache/infection",
+    logs: { text: ".cache/infection.log" },
+}

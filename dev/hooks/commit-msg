@@ -1,0 +1,5 @@
+#!/bin/sh
+# Installed by `make hooks`.
+grep -Eq '^(feat|fix|refactor|chore|docs|test|ci|perf|style|build|revert|a11y|security)(\([a-z0-9-]+\))?!?: .+' "$1" && exit 0
+echo 'Commit message must follow Conventional Commits: <type>(<scope>): <description>' >&2
+exit 1
