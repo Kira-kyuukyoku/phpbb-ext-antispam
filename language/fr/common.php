@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ALTCHA extension for phpBB.
+ * Anti-Spam Guard (with ALTCHA), an extension for phpBB.
  *
  * @copyright (c) 2026 Kira-kyuukyoku <https://www.nekoro.fr/>
  * @license GPL-2.0-only
@@ -18,7 +18,7 @@ if (empty($lang) || !is_array($lang))
 }
 
 $lang = array_merge($lang, [
-	'CAPTCHA_ALTCHA' => 'ALTCHA (auto-hébergé, sans énigme)',
+	'CAPTCHA_ALTCHA' => 'Anti-Spam Guard (with ALTCHA)',
 	'ALTCHA_LABEL' => 'Je ne suis pas un robot',
 	'ALTCHA_HONEYPOT_LABEL' => 'Laissez ce champ vide',
 	'ALTCHA_NOSCRIPT' => 'Activez JavaScript dans votre navigateur pour passer la vérification anti-spam.',

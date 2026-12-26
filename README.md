@@ -1,8 +1,8 @@
-# ALTCHA for phpBB
+# Anti-Spam Guard (with ALTCHA)
 
-Protects the forms of a phpBB 3.3 board against spam with [ALTCHA](https://altcha.org/): the visitor's browser solves a small calculation in the background. No puzzle, no third-party service, no tracking.
+An extension that protects the forms of a phpBB 3.3 board against spam. It uses [ALTCHA](https://altcha.org/): the visitor's browser solves a small calculation in the background. No puzzle, no third-party service, no tracking.
 
-This is an independent extension, not affiliated with ALTCHA or phpBB.
+Independent extension, not affiliated with ALTCHA or phpBB.
 
 ## What it does
 
@@ -26,8 +26,8 @@ It stops automated registrations. It does not stop a human paid to post spam: co
 ## Installation
 
 1. Download the release archive and extract it into `ext/`, to get `ext/kirakyuukyoku/altcha/`. A plain copy of the repository lacks the `vendor/` directory: run `composer install --no-dev` in it.
-2. *Customise → Manage extensions → ALTCHA → Enable*.
-3. *General → Spambot countermeasures*: select **ALTCHA**, submit. **Configure** opens its settings.
+2. *Customise → Manage extensions → Anti-Spam Guard (with ALTCHA) → Enable*.
+3. *General → Spambot countermeasures*: select **Anti-Spam Guard (with ALTCHA)**, submit. **Configure** opens its settings.
 4. Open the registration form in a private window and check that the box gets ticked.
 
 Disabling the extension selects phpBB's image captcha again, so that registration keeps working. *Delete data* removes its tables and settings.

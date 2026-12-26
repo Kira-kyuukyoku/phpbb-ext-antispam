@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ALTCHA extension for phpBB.
+ * Anti-Spam Guard (with ALTCHA), an extension for phpBB.
  *
  * @copyright (c) 2026 Kira-kyuukyoku <https://www.nekoro.fr/>
  * @license GPL-2.0-only
