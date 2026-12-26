@@ -72,6 +72,36 @@ class board_test extends \phpbb_functional_test_case
 	}
 
 	/** @depends test_the_administrator_can_select_altcha */
+	public function test_the_settings_page_warns_when_php_sees_a_proxy_instead_of_the_visitor()
+	{
+		$this->captcha_page();
+		$page = 'adm/index.php?i=acp_captcha&mode=visual&configure=1&select_captcha=' . self::CAPTCHA . '&sid=' . $this->sid;
+		$this->assertCount(0, self::request('GET', $page)->filter('#altcha_proxy'));
+
+		self::$client->setHeader('X-Forwarded-For', '203.0.113.7');
+		$warning = self::request('GET', $page)->filter('#altcha_proxy');
+		self::$client->removeHeader('X-Forwarded-For');
+
+		$this->assertStringContainsString('203.0.113.7', $warning->text());
+	}
+
+	/** @depends test_the_administrator_can_select_altcha */
+	public function test_a_member_cannot_switch_to_a_disposable_address_in_the_profile()
+	{
+		$this->login();
+		$this->add_lang_ext('kirakyuukyoku/altcha', 'common');
+		$page = self::request('GET', 'ucp.php?i=ucp_profile&mode=reg_details&sid=' . $this->sid);
+		sleep(1);
+
+		$answer = self::submit($page->selectButton('submit')->form([
+			'email' => 'someone@mailinator.com',
+			'cur_password' => 'adminadmin',
+		]));
+
+		$this->assertStringContainsString($this->lang('ALTCHA_DISPOSABLE_EMAIL'), $answer->text());
+	}
+
+	/** @depends test_the_administrator_can_select_altcha */
 	public function test_the_registration_form_offers_a_challenge()
 	{
 		$widget = $this->registration_page()->filter('altcha-widget');

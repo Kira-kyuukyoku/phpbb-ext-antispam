@@ -20,6 +20,7 @@ if (empty($lang) || !is_array($lang))
 $lang = array_merge($lang, [
 	'ACP_ALTCHA_EXPLAIN' => 'The visitor’s browser solves a small calculation in the background. No puzzle, no cookie, and no data sent to a third party.',
 	'ACP_ALTCHA_INSECURE' => 'This page was not loaded over HTTPS. Browsers only allow the calculation over HTTPS (or on localhost): visitors using plain HTTP will not be able to register.',
+	'ACP_ALTCHA_PROXY' => 'Your board seems to be behind a proxy: PHP sees the address %1$s, while the proxy announces %2$s. All visitors then share the same limit, and a single bot can block registration for everyone. Ask your host to pass the visitor’s address to PHP.',
 	'ACP_ALTCHA_CHALLENGE' => 'Calculation',
 	'ACP_ALTCHA_COMPLEXITY' => 'Difficulty',
 	'ACP_ALTCHA_COMPLEXITY_EXPLAIN' => 'The higher it is, the more each attempt costs a spammer, and the longer visitors wait, especially on a phone.',
@@ -32,7 +33,7 @@ $lang = array_merge($lang, [
 	'ACP_ALTCHA_MINIMUM_DELAY' => 'Minimum time to fill in a form',
 	'ACP_ALTCHA_MINIMUM_DELAY_EXPLAIN' => 'From 0 to 60 seconds; 0 disables this protection. It applies to registration only.',
 	'ACP_ALTCHA_BLOCK_DISPOSABLE' => 'Refuse disposable e-mail addresses',
-	'ACP_ALTCHA_BLOCK_DISPOSABLE_EXPLAIN' => 'Applies to registration. The list of domains is shipped with the extension.',
+	'ACP_ALTCHA_BLOCK_DISPOSABLE_EXPLAIN' => 'Applies to registration and to a change of address in the profile. The list of domains is shipped with the extension.',
 	'ACP_ALTCHA_LIMIT' => 'Limit per IP address',
 	'ACP_ALTCHA_BURST' => 'Attempts in a row',
 	'ACP_ALTCHA_BURST_EXPLAIN' => 'From 1 to 100. Addresses are stored as a fingerprint, never in clear.',

@@ -13,7 +13,7 @@ namespace kirakyuukyoku\altcha\application;
 
 use kirakyuukyoku\altcha\domain\email\disposable_email_policy;
 
-final readonly class screen_registration_email
+final readonly class screen_email
 {
 	public function __construct(private disposable_email_policy $policy, private settings_store $settings_store)
 	{

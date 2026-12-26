@@ -20,11 +20,18 @@ services:
         tags:
             - { name: captcha.plugins }
 
+    kirakyuukyoku.altcha.proxy_detector:
+        class: kirakyuukyoku\altcha\captcha\proxy_detector
+        arguments:
+            - '@request'
+            - '@user'
+
     kirakyuukyoku.altcha.settings_page:
         class: kirakyuukyoku\altcha\captcha\settings_page
         arguments:
             - '@kirakyuukyoku.altcha.settings_form'
             - '@kirakyuukyoku.altcha.settings_store'
+            - '@kirakyuukyoku.altcha.proxy_detector'
             - '@request'
             - '@template'
             - '@language'
@@ -42,10 +49,11 @@ services:
             - '@kirakyuukyoku.altcha.issue_challenge'
             - '@user'
 
-    kirakyuukyoku.altcha.registration_listener:
-        class: kirakyuukyoku\altcha\event\registration_listener
+    kirakyuukyoku.altcha.email_listener:
+        class: kirakyuukyoku\altcha\event\email_listener
         arguments:
-            - '@kirakyuukyoku.altcha.screen_registration_email'
+            - '@kirakyuukyoku.altcha.screen_email'
+            - '@user'
             - '@language'
         tags:
             - { name: event.listener }
@@ -85,8 +93,8 @@ services:
             - '@kirakyuukyoku.altcha.throttle'
             - '@kirakyuukyoku.altcha.settings_store'
 
-    kirakyuukyoku.altcha.screen_registration_email:
-        class: kirakyuukyoku\altcha\application\screen_registration_email
+    kirakyuukyoku.altcha.screen_email:
+        class: kirakyuukyoku\altcha\application\screen_email
         arguments:
             - '@kirakyuukyoku.altcha.disposable_email_policy'
             - '@kirakyuukyoku.altcha.settings_store'

@@ -28,6 +28,7 @@ class settings_page
 	public function __construct(
 		private readonly settings_form $form,
 		private readonly settings_store $settings_store,
+		private readonly proxy_detector $proxy_detector,
 		private readonly request_interface $request,
 		private readonly template $template,
 		private readonly language $language,
@@ -99,12 +100,14 @@ class settings_page
 			]);
 		}
 
+		$hidden_visitor = $this->proxy_detector->hidden_visitor();
 		$this->template->assign_vars([
 			'ALTCHA_LIFETIME' => $settings->lifetime->seconds,
 			'ALTCHA_MINIMUM_DELAY' => $settings->minimum_delay->seconds,
 			'ALTCHA_BURST' => $settings->quota->burst,
 			'ALTCHA_REFILL' => $settings->quota->per_minute,
 			'S_ALTCHA_BLOCK_DISPOSABLE' => $settings->block_disposable_emails,
+			'ALTCHA_PROXY_WARNING' => $hidden_visitor === '' ? '' : $this->language->lang('ACP_ALTCHA_PROXY', $this->user->ip, $hidden_visitor),
 			'S_ALTCHA_INSECURE' => !$this->request->is_secure(),
 			'U_ACTION' => $u_action,
 		]);

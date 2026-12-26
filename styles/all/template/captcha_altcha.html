@@ -1,6 +1,9 @@
 {% INCLUDECSS '@kirakyuukyoku_altcha/altcha.css' %}
 {% INCLUDECSS '@kirakyuukyoku_altcha/protection.css' %}
-{% INCLUDEJS '@kirakyuukyoku_altcha/js/altcha.min.js' %}
+{% if not definition.INCLUDED_ALTCHAJS %}
+	{% INCLUDEJS '@kirakyuukyoku_altcha/js/altcha.min.js' %}
+	{% DEFINE INCLUDED_ALTCHAJS = true %}
+{% endif %}
 {% INCLUDEJS '@kirakyuukyoku_altcha/js/setup.js' %}
 
 {% if S_TYPE == 1 %}

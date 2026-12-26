@@ -38,8 +38,9 @@ final readonly class bucket_table implements bucket_store
 
 	public function replace(string $fingerprint, token_bucket $current, token_bucket $next): bool
 	{
+		$values = ['tokens' => $this->decimal($next), 'updated_at' => $next->updated_at];
 		$this->db->sql_query('UPDATE ' . $this->table . '
-			SET tokens = ' . $this->decimal($next) . ', updated_at = ' . $next->updated_at . "
+			SET ' . $this->db->sql_build_array('UPDATE', $values) . "
 			WHERE fingerprint = '" . $this->db->sql_escape($fingerprint) . "'
 				AND tokens = " . $this->decimal($current) . '
 				AND updated_at = ' . $current->updated_at);
@@ -48,14 +49,12 @@ final readonly class bucket_table implements bucket_store
 			return true;
 		}
 
-		$row = ['fingerprint' => $fingerprint, 'tokens' => $this->decimal($next), 'updated_at' => $next->updated_at];
-
-		return tolerant_insert::into($this->db, $this->table, $row);
+		return tolerant_insert::into($this->db, $this->table, ['fingerprint' => $fingerprint] + $values);
 	}
 
 	public function purge_untouched_since(int $time): void
 	{
-		$this->db->sql_query('DELETE FROM ' . $this->table . ' WHERE updated_at < ' . $time);
+		$this->db->sql_query('DELETE FROM ' . $this->table . ' WHERE updated_at < ' . (int) $time);
 	}
 
 	/** Same precision as the column, or the bucket just read would not match itself. */

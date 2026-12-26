@@ -30,6 +30,6 @@ final readonly class used_challenge_table implements used_challenge_store
 
 	public function purge_expired(int $now): void
 	{
-		$this->db->sql_query('DELETE FROM ' . $this->table . ' WHERE expires_at < ' . $now);
+		$this->db->sql_query('DELETE FROM ' . $this->table . ' WHERE expires_at < ' . (int) $now);
 	}
 }

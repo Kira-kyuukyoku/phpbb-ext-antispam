@@ -20,6 +20,7 @@ if (empty($lang) || !is_array($lang))
 $lang = array_merge($lang, [
 	'ACP_ALTCHA_EXPLAIN' => 'Le navigateur du visiteur résout un petit calcul en arrière-plan. Pas d’énigme, pas de cookie, et aucune donnée envoyée à un tiers.',
 	'ACP_ALTCHA_INSECURE' => 'Cette page n’a pas été chargée en HTTPS. Les navigateurs n’autorisent le calcul qu’en HTTPS (ou sur localhost) : les visiteurs en simple HTTP ne pourront pas s’inscrire.',
+	'ACP_ALTCHA_PROXY' => 'Votre forum semble être derrière un proxy : PHP voit l’adresse %1$s, alors que le proxy annonce %2$s. Tous les visiteurs partagent alors la même limite, et un seul robot peut bloquer l’inscription pour tout le monde. Demandez à votre hébergeur de transmettre l’adresse du visiteur à PHP.',
 	'ACP_ALTCHA_CHALLENGE' => 'Calcul',
 	'ACP_ALTCHA_COMPLEXITY' => 'Difficulté',
 	'ACP_ALTCHA_COMPLEXITY_EXPLAIN' => 'Plus elle est élevée, plus chaque tentative coûte cher à un spammeur, et plus les visiteurs attendent, surtout sur téléphone.',
@@ -32,7 +33,7 @@ $lang = array_merge($lang, [
 	'ACP_ALTCHA_MINIMUM_DELAY' => 'Temps minimum pour remplir un formulaire',
 	'ACP_ALTCHA_MINIMUM_DELAY_EXPLAIN' => 'De 0 à 60 secondes ; 0 désactive cette protection. Elle ne s’applique qu’à l’inscription.',
 	'ACP_ALTCHA_BLOCK_DISPOSABLE' => 'Refuser les adresses e-mail jetables',
-	'ACP_ALTCHA_BLOCK_DISPOSABLE_EXPLAIN' => 'S’applique à l’inscription. La liste des domaines est livrée avec l’extension.',
+	'ACP_ALTCHA_BLOCK_DISPOSABLE_EXPLAIN' => 'S’applique à l’inscription et au changement d’adresse dans le profil. La liste des domaines est livrée avec l’extension.',
 	'ACP_ALTCHA_LIMIT' => 'Limite par adresse IP',
 	'ACP_ALTCHA_BURST' => 'Tentatives d’affilée',
 	'ACP_ALTCHA_BURST_EXPLAIN' => 'De 1 à 100. Les adresses sont conservées sous forme d’empreinte, jamais en clair.',

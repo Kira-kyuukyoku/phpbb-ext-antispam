@@ -7,6 +7,10 @@
 <div class="errorbox"><p>{{ lang('ACP_ALTCHA_INSECURE') }}</p></div>
 {% endif %}
 
+{% if ALTCHA_PROXY_WARNING %}
+<div class="errorbox" id="altcha_proxy"><p>{{ ALTCHA_PROXY_WARNING }}</p></div>
+{% endif %}
+
 <form id="acp_altcha" method="post" action="{{ U_ACTION }}">
 <fieldset>
 	<legend>{{ lang('ACP_ALTCHA_CHALLENGE') }}</legend>
