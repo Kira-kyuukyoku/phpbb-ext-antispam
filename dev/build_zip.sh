@@ -4,6 +4,8 @@ set -e
 build=.cache/build
 rm -rf "$build" && mkdir -p "$build/kirakyuukyoku/antispam"
 git -c safe.directory=/app archive HEAD | tar -x -C "$build/kirakyuukyoku/antispam"
+# Without the lock file, Composer would install versions that nobody reviewed.
+test -f "$build/kirakyuukyoku/antispam/composer.lock"
 ( cd "$build/kirakyuukyoku/antispam" && composer install --no-dev --no-interaction --no-progress --optimize-autoloader --quiet )
 version=$(php -r 'echo json_decode(file_get_contents("composer.json"))->version;')
 ( cd "$build" && php -r '
