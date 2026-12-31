@@ -17,6 +17,14 @@ Independent extension, not affiliated with ALTCHA or phpBB.
 
 It stops automated registrations. It does not stop a human paid to post spam: combine it with phpBB's own settings (see below).
 
+### Activity
+
+The settings page shows what happened on each form today, over 7 days and over 30 days: forms displayed, calculations requested, checks passed, and refusals by reason. It tells a board that nobody visits from a board that blocks everyone:
+
+- no form displayed: nobody came;
+- forms displayed but no calculation requested: robots without JavaScript, visitors who left at once, or a widget that does not work;
+- many "too many attempts": an insistent robot, or a proxy that hides the visitors' addresses.
+
 ## Requirements
 
 - phpBB 3.3, PHP 8.4 or later
@@ -32,6 +40,11 @@ It stops automated registrations. It does not stop a human paid to post spam: co
 
 Disabling the extension selects phpBB's image captcha again, so that registration keeps working. *Delete data* removes its tables and settings.
 
+### Updating
+
+1. Disable the extension, replace its files, enable it again: phpBB only updates the tables at that moment.
+2. Select **Anti-Spam Guard (with ALTCHA)** again in *Spambot countermeasures*: disabling the extension selected the image captcha. Your settings are kept, as long as you do not click *Delete data*.
+
 ### Recommended phpBB settings
 
 - *User registration settings*: account activation by e-mail; new member post limit of 1, so that the first message waits for a moderator.
@@ -43,7 +56,7 @@ Nothing is loaded from another site. The calculation runs in `ext/kirakyuukyoku/
 
 ## Privacy
 
-IP addresses are stored only as a fingerprint signed with the board's secret key, and erased within a day or so by phpBB's cron. No cookie is added and nothing is sent to a third party.
+IP addresses are stored only as a fingerprint signed with the board's secret key, and erased within a day or so by phpBB's cron. The activity is only a number per day, form and result, erased after 90 days. No cookie is added and nothing is sent to a third party.
 
 ## Known limits
 

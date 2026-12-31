@@ -24,6 +24,11 @@ final readonly class proof_check implements submission_check
 
 	public function check(submission $submission, protection_settings $settings): verdict
 	{
+		if ($submission->payload === '')
+		{
+			return verdict::ProofMissing;
+		}
+
 		try
 		{
 			$solution = solution::from_payload($submission->payload);

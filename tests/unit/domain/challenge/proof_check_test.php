@@ -39,11 +39,16 @@ final class proof_check_test extends TestCase
 		self::assertSame([], $this->store->spent);
 	}
 
-	#[\PHPUnit\Framework\Attributes\TestWith([''])]
 	#[\PHPUnit\Framework\Attributes\TestWith(['garbage'])]
-	public function test_refuses_a_missing_or_malformed_answer(string $payload): void
+	public function test_refuses_a_malformed_answer(string $payload): void
 	{
 		self::assertSame(verdict::ProofRefused, $this->submit($payload));
+	}
+
+	/** A robot without JavaScript, or a widget that does not work: worth telling apart from a wrong answer. */
+	public function test_a_missing_answer_has_its_own_verdict(): void
+	{
+		self::assertSame(verdict::ProofMissing, $this->submit(''));
 	}
 
 	private function submit(string $payload): verdict

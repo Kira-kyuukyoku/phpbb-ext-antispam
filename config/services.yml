@@ -13,6 +13,7 @@ services:
             - '@language'
             - '@kirakyuukyoku.antispam.challenge_response'
             - '@kirakyuukyoku.antispam.settings_page'
+            - '@kirakyuukyoku.antispam.record_activity'
             - '%core.root_path%'
             - '%core.php_ext%'
         calls:
@@ -32,11 +33,19 @@ services:
             - '@kirakyuukyoku.antispam.settings_form'
             - '@kirakyuukyoku.antispam.settings_store'
             - '@kirakyuukyoku.antispam.proxy_detector'
+            - '@kirakyuukyoku.antispam.activity_panel'
             - '@request'
             - '@template'
             - '@language'
             - '@log'
             - '@user'
+
+    kirakyuukyoku.antispam.activity_panel:
+        class: kirakyuukyoku\antispam\captcha\activity_panel
+        arguments:
+            - '@kirakyuukyoku.antispam.report_activity'
+            - '@template'
+            - '@language'
 
     kirakyuukyoku.antispam.settings_form:
         class: kirakyuukyoku\antispam\captcha\settings_form
@@ -55,6 +64,7 @@ services:
             - '@kirakyuukyoku.antispam.screen_email'
             - '@user'
             - '@language'
+            - '@kirakyuukyoku.antispam.record_activity'
         tags:
             - { name: event.listener }
 
@@ -66,6 +76,7 @@ services:
             - '@request'
             - '@user'
             - '@language'
+            - '@kirakyuukyoku.antispam.record_activity'
         tags:
             - { name: event.listener }
 
@@ -85,6 +96,7 @@ services:
         arguments:
             - '@kirakyuukyoku.antispam.submission_checks'
             - '@kirakyuukyoku.antispam.settings_store'
+            - '@kirakyuukyoku.antispam.record_activity'
 
     kirakyuukyoku.antispam.issue_challenge:
         class: kirakyuukyoku\antispam\application\issue_challenge
@@ -92,6 +104,7 @@ services:
             - '@kirakyuukyoku.antispam.proof_of_work'
             - '@kirakyuukyoku.antispam.throttle'
             - '@kirakyuukyoku.antispam.settings_store'
+            - '@kirakyuukyoku.antispam.record_activity'
 
     kirakyuukyoku.antispam.screen_email:
         class: kirakyuukyoku\antispam\application\screen_email
@@ -104,6 +117,20 @@ services:
         arguments:
             - '@kirakyuukyoku.antispam.used_challenge_store'
             - '@kirakyuukyoku.antispam.bucket_store'
+            - '@kirakyuukyoku.antispam.activity_store'
+            - '@kirakyuukyoku.antispam.calendar'
+
+    kirakyuukyoku.antispam.record_activity:
+        class: kirakyuukyoku\antispam\application\record_activity
+        arguments:
+            - '@kirakyuukyoku.antispam.activity_store'
+            - '@kirakyuukyoku.antispam.calendar'
+
+    kirakyuukyoku.antispam.report_activity:
+        class: kirakyuukyoku\antispam\application\report_activity
+        arguments:
+            - '@kirakyuukyoku.antispam.activity_store'
+            - '@kirakyuukyoku.antispam.calendar'
 
 # ----- Submission checks, cheapest first -----
     kirakyuukyoku.antispam.submission_checks:
@@ -172,6 +199,17 @@ services:
         arguments:
             - '@dbal.conn'
             - '%core.table_prefix%kk_antispam_bucket'
+
+    kirakyuukyoku.antispam.activity_store:
+        class: kirakyuukyoku\antispam\infrastructure\database\activity_table
+        arguments:
+            - '@dbal.conn'
+            - '%core.table_prefix%kk_antispam_activity'
+
+    kirakyuukyoku.antispam.calendar:
+        class: kirakyuukyoku\antispam\infrastructure\config\board_calendar
+        arguments:
+            - '@config'
 
     kirakyuukyoku.antispam.solved_captcha_store:
         class: kirakyuukyoku\antispam\infrastructure\database\confirm_table

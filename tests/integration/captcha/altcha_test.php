@@ -6,6 +6,7 @@ use kirakyuukyoku\antispam\application\guard_submission;
 use kirakyuukyoku\antispam\captcha\altcha;
 use kirakyuukyoku\antispam\captcha\challenge_response;
 use kirakyuukyoku\antispam\captcha\settings_page;
+use kirakyuukyoku\antispam\domain\activity\activity;
 use kirakyuukyoku\antispam\domain\challenge\secret_key;
 use kirakyuukyoku\antispam\domain\setting\protection_settings;
 use kirakyuukyoku\antispam\domain\submission\form_token;
@@ -17,6 +18,7 @@ use kirakyuukyoku\antispam\domain\submission\verdict;
 use kirakyuukyoku\antispam\infrastructure\config\config_settings_store;
 use kirakyuukyoku\antispam\tests\integration\english;
 use kirakyuukyoku\antispam\tests\integration\extension_database_test_case;
+use kirakyuukyoku\antispam\tests\integration\recorded_activity;
 
 class altcha_test extends extension_database_test_case
 {
@@ -28,6 +30,15 @@ class altcha_test extends extension_database_test_case
 
 	/** @var submission[] */
 	private $submissions = [];
+
+	/** @var recorded_activity */
+	private $activity;
+
+	protected function setUp(): void
+	{
+		parent::setUp();
+		$this->activity = new recorded_activity();
+	}
 
 	public function test_an_accepted_submission_solves_the_captcha()
 	{
@@ -69,6 +80,7 @@ class altcha_test extends extension_database_test_case
 			[verdict::TooFast, 'too quickly'],
 			[verdict::Throttled, 'Too many attempts'],
 			[verdict::ProofRefused, 'anti-spam check'],
+			[verdict::ProofMissing, 'anti-spam check'],
 		];
 	}
 
@@ -92,6 +104,18 @@ class altcha_test extends extension_database_test_case
 		$this->assertEqualsWithDelta(time(), $issued_at, 5);
 		$this->assertStringContainsString('ucp.php?mode=confirm&amp;confirm_id=' . $this->assigned['CONFIRM_ID'] . '&amp;type=1', $this->assigned['U_ALTCHA_CHALLENGE']);
 		$this->assertTrue($this->assigned['S_CONFIRM_CODE']);
+	}
+
+	public function test_a_form_is_counted_when_it_is_shown_with_a_challenge()
+	{
+		$this->captcha(verdict::Accepted, [], CONFIRM_POST)->get_template();
+		$this->assertSame([[form_type::Post, activity::FormShown]], $this->activity->recorded);
+
+		$solved = $this->captcha(verdict::Accepted, [], CONFIRM_POST);
+		$solved->validate();
+		$solved->get_template();
+		$this->assertCount(2, $this->activity->recorded);
+		$this->assertSame([form_type::Post, activity::Accepted], $this->activity->recorded[1]);
 	}
 
 	private function captcha(verdict $verdict, array $post = [], int $type = CONFIRM_REG): altcha
@@ -144,7 +168,7 @@ class altcha_test extends extension_database_test_case
 		});
 		$settings_store = new config_settings_store($config);
 
-		$captcha = new altcha(new guard_submission([$check], $settings_store), $settings_store, $request, $user, $template, english::language(), $this->createMock(challenge_response::class), $this->createMock(settings_page::class), $phpbb_root_path, $phpEx);
+		$captcha = new altcha(new guard_submission([$check], $settings_store, $this->activity->recorder()), $settings_store, $request, $user, $template, english::language(), $this->createMock(challenge_response::class), $this->createMock(settings_page::class), $this->activity->recorder(), $phpbb_root_path, $phpEx);
 		$captcha->init($type);
 
 		return $captcha;

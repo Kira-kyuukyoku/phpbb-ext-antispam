@@ -11,7 +11,9 @@ declare(strict_types=1);
 
 namespace kirakyuukyoku\antispam\event;
 
+use kirakyuukyoku\antispam\application\record_activity;
 use kirakyuukyoku\antispam\application\solved_captcha_store;
+use kirakyuukyoku\antispam\domain\activity\activity;
 use kirakyuukyoku\antispam\domain\submission\form_type;
 use kirakyuukyoku\antispam\ext;
 use phpbb\config\config;
@@ -32,6 +34,7 @@ class single_use_listener implements EventSubscriberInterface
 		private readonly request_interface $request,
 		private readonly user $user,
 		private readonly language $language,
+		private readonly record_activity $record_activity,
 	)
 	{
 	}
@@ -71,6 +74,7 @@ class single_use_listener implements EventSubscriberInterface
 		$captcha_id = $this->request->variable('confirm_id', '');
 		if (!$this->solved_captchas->claim($captcha_id, $this->user->session_id, $form))
 		{
+			$this->record_activity->execute($form, activity::ProofRefused);
 			$this->language->add_lang('common', 'kirakyuukyoku/antispam');
 			trigger_error($this->language->lang('ALTCHA_ALREADY_USED'), E_USER_WARNING);
 		}

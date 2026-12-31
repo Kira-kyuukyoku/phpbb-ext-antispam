@@ -11,10 +11,11 @@ declare(strict_types=1);
 
 namespace kirakyuukyoku\antispam\domain\submission;
 
-enum form_type
+/** The values are stored. */
+enum form_type: string
 {
-	case Registration;
-	case Login;
-	case Post;
-	case Report;
+	case Registration = 'registration';
+	case Login = 'login';
+	case Post = 'post';
+	case Report = 'report';
 }

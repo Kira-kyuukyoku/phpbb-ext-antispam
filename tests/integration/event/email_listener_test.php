@@ -3,14 +3,26 @@
 namespace kirakyuukyoku\antispam\tests\integration\event;
 
 use kirakyuukyoku\antispam\application\screen_email;
+use kirakyuukyoku\antispam\domain\activity\activity;
 use kirakyuukyoku\antispam\domain\email\disposable_email_policy;
+use kirakyuukyoku\antispam\domain\submission\form_type;
 use kirakyuukyoku\antispam\event\email_listener;
 use kirakyuukyoku\antispam\infrastructure\config\config_settings_store;
 use kirakyuukyoku\antispam\infrastructure\file\bundled_domain_list;
 use kirakyuukyoku\antispam\tests\integration\english;
+use kirakyuukyoku\antispam\tests\integration\recorded_activity;
 
 class email_listener_test extends \phpbb_test_case
 {
+	/** @var recorded_activity */
+	private $activity;
+
+	protected function setUp(): void
+	{
+		parent::setUp();
+		$this->activity = new recorded_activity();
+	}
+
 	public function test_it_listens_to_the_registration_and_profile_forms()
 	{
 		$this->assertSame([
@@ -25,6 +37,7 @@ class email_listener_test extends \phpbb_test_case
 
 		$this->assertCount(2, $errors);
 		$this->assertStringContainsString('disposable', $errors[1]);
+		$this->assertSame([], $this->activity->recorded, 'The profile is not one of the protected forms.');
 	}
 
 	public function test_a_member_can_switch_to_a_lasting_address()
@@ -44,11 +57,13 @@ class email_listener_test extends \phpbb_test_case
 		$this->assertCount(2, $errors);
 		$this->assertSame('previous error', $errors[0]);
 		$this->assertStringContainsString('disposable', $errors[1]);
+		$this->assertSame([[form_type::Registration, activity::DisposableEmail]], $this->activity->recorded);
 	}
 
 	public function test_a_lasting_address_adds_no_error()
 	{
 		$this->assertSame(['previous error'], $this->errors_for('someone@gmail.com', true));
+		$this->assertSame([], $this->activity->recorded);
 	}
 
 	public function test_a_form_that_is_only_displayed_is_not_judged()
@@ -87,6 +102,6 @@ class email_listener_test extends \phpbb_test_case
 		]));
 		$policy = new disposable_email_policy(new bundled_domain_list());
 
-		return new email_listener(new screen_email($policy, $settings_store), $user, english::language());
+		return new email_listener(new screen_email($policy, $settings_store), $user, english::language(), $this->activity->recorder());
 	}
 }

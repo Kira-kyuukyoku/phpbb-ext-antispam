@@ -14,6 +14,9 @@ class board_test extends \phpbb_functional_test_case
 {
 	private const CAPTCHA = 'kirakyuukyoku.antispam.captcha';
 
+	/** @var int */
+	private static $refused_together = 0;
+
 	protected static function setup_extensions()
 	{
 		return ['kirakyuukyoku/antispam'];
@@ -145,7 +148,8 @@ class board_test extends \phpbb_functional_test_case
 		$this->assertCount(0, $crawler->filter('altcha-widget'), 'The captcha should be solved.');
 		sleep(1);
 
-		$this->submit_together($crawler->selectButton('submit')->form(), 8);
+		$pages = $this->submit_together($crawler->selectButton('submit')->form(), 8);
+		self::$refused_together = count(preg_grep('/already been sent/', $pages));
 
 		$result = $this->get_db()->sql_query("SELECT COUNT(*) AS total FROM phpbb_users WHERE username LIKE 'racer%'");
 		$this->assertSame(1, (int) $this->get_db()->sql_fetchfield('total'));
@@ -166,6 +170,36 @@ class board_test extends \phpbb_functional_test_case
 		$this->assertEmpty($this->user_exists('spammer'));
 	}
 
+	/** @depends test_a_registration_without_proof_is_refused */
+	public function test_the_settings_page_shows_what_happened_on_the_forms()
+	{
+		$this->settings_form();
+
+		$today = static function (string $activity): int
+		{
+			return (int) self::$client->getCrawler()->filter('#altcha_activity_registration [data-activity="' . $activity . '"] td')->eq(1)->text();
+		};
+		$this->assertGreaterThan(0, $today('form_shown'));
+		$this->assertGreaterThan(0, $today('challenge_issued'));
+		$this->assertSame(1, $today('accepted'));
+		$this->assertSame(1, $today('too_fast'));
+		$this->assertSame(self::$refused_together, $today('proof_refused'), 'Simultaneous refusals are all counted.');
+		$this->assertSame(0, $today('honeypot_filled'));
+	}
+
+	/** @depends test_the_administrator_can_select_altcha */
+	public function test_the_board_still_works_when_only_the_files_were_updated()
+	{
+		$this->get_db()->sql_query('ALTER TABLE phpbb_kk_antispam_activity RENAME TO phpbb_kk_antispam_away');
+
+		$widgets = $this->registration_page()->filter('altcha-widget')->count();
+		$this->settings_form();
+		$warnings = self::$client->getCrawler()->filter('#altcha_activity_unavailable')->count();
+
+		$this->get_db()->sql_query('ALTER TABLE phpbb_kk_antispam_away RENAME TO phpbb_kk_antispam_activity');
+		$this->assertSame([1, 1], [$widgets, $warnings]);
+	}
+
 	/** @depends test_the_administrator_can_select_altcha */
 	public function test_registration_survives_the_extension_being_disabled_then_deleted()
 	{
@@ -182,6 +216,7 @@ class board_test extends \phpbb_functional_test_case
 		$tools = (new \phpbb\db\tools\factory())->get($this->get_db());
 		$this->assertFalse($tools->sql_table_exists('phpbb_kk_antispam_used'));
 		$this->assertFalse($tools->sql_table_exists('phpbb_kk_antispam_bucket'));
+		$this->assertFalse($tools->sql_table_exists('phpbb_kk_antispam_activity'));
 	}
 
 	private function challenge_of($widget): array
@@ -199,7 +234,8 @@ class board_test extends \phpbb_functional_test_case
 		return (new Payload($challenge, $solution))->toBase64();
 	}
 
-	private function submit_together($form, int $times): void
+	/** @return string[] the pages received */
+	private function submit_together($form, int $times): array
 	{
 		$cookies = [];
 		foreach (self::$cookieJar->allRawValues(self::$root_url) as $name => $value)
@@ -227,6 +263,8 @@ class board_test extends \phpbb_functional_test_case
 			curl_multi_select($multi, 0.1);
 		}
 		while ($running);
+
+		return array_map('curl_multi_getcontent', $requests);
 	}
 
 	private function set_config(string $name, string $value): void

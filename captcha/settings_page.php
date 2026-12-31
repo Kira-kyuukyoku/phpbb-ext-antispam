@@ -29,6 +29,7 @@ class settings_page
 		private readonly settings_form $form,
 		private readonly settings_store $settings_store,
 		private readonly proxy_detector $proxy_detector,
+		private readonly activity_panel $activity_panel,
 		private readonly request_interface $request,
 		private readonly template $template,
 		private readonly language $language,
@@ -51,6 +52,7 @@ class settings_page
 			$this->save($module->u_action);
 		}
 
+		$this->activity_panel->show();
 		$this->show($this->settings_store->load(), $module->u_action);
 	}
 

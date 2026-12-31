@@ -19,6 +19,7 @@ enum verdict
 	case TokenExpired;
 	case TooFast;
 	case Throttled;
+	case ProofMissing;
 	case ProofRefused;
 
 	public function is_accepted(): bool

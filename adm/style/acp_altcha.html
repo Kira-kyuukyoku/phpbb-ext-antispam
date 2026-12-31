@@ -11,6 +11,35 @@
 <div class="errorbox" id="altcha_proxy"><p>{{ ALTCHA_PROXY_WARNING }}</p></div>
 {% endif %}
 
+<h2>{{ lang('ACP_ALTCHA_ACTIVITY') }}</h2>
+{% if S_ALTCHA_ACTIVITY_UNAVAILABLE %}
+<div class="errorbox" id="altcha_activity_unavailable"><p>{{ lang('ACP_ALTCHA_ACTIVITY_UNAVAILABLE') }}</p></div>
+{% else %}
+<p>{{ lang('ACP_ALTCHA_ACTIVITY_EXPLAIN') }}</p>
+{% for form in loops.altcha_form %}
+<table class="table1" id="altcha_activity_{{ form.NAME }}">
+<thead>
+	<tr>
+		<th scope="col">{{ form.LABEL }}</th>
+		<th scope="col">{{ lang('ACP_ALTCHA_ACTIVITY_TODAY') }}</th>
+		<th scope="col">{{ lang('ACP_ALTCHA_ACTIVITY_WEEK') }}</th>
+		<th scope="col">{{ lang('ACP_ALTCHA_ACTIVITY_MONTH') }}</th>
+	</tr>
+</thead>
+<tbody>
+	{% for line in form.line %}
+	<tr data-activity="{{ line.NAME }}">
+		<td>{{ line.LABEL }}</td>
+		<td>{{ line.TODAY }}</td>
+		<td>{{ line.WEEK }}</td>
+		<td>{{ line.MONTH }}</td>
+	</tr>
+	{% endfor %}
+</tbody>
+</table>
+{% endfor %}
+{% endif %}
+
 <form id="acp_altcha" method="post" action="{{ U_ACTION }}">
 <fieldset>
 	<legend>{{ lang('ACP_ALTCHA_CHALLENGE') }}</legend>

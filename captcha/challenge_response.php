@@ -13,6 +13,7 @@ namespace kirakyuukyoku\antispam\captcha;
 
 use kirakyuukyoku\antispam\application\challenge_limit_reached;
 use kirakyuukyoku\antispam\application\issue_challenge;
+use kirakyuukyoku\antispam\domain\submission\form_type;
 use kirakyuukyoku\antispam\domain\throttle\client_address;
 use phpbb\user;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -26,11 +27,11 @@ class challenge_response
 	{
 	}
 
-	public function create(): JsonResponse
+	public function create(form_type $form): JsonResponse
 	{
 		try
 		{
-			$challenge = $this->issue_challenge->execute(client_address::from_string($this->user->ip), time());
+			$challenge = $this->issue_challenge->execute($form, client_address::from_string($this->user->ip), time());
 		}
 		catch (challenge_limit_reached)
 		{

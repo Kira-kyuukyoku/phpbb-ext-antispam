@@ -29,5 +29,6 @@ abstract class extension_database_test_case extends \phpbb_database_test_case
 		$this->db = $this->new_dbal();
 		$this->db->sql_query('DELETE FROM phpbb_kk_antispam_used');
 		$this->db->sql_query('DELETE FROM phpbb_kk_antispam_bucket');
+		$this->db->sql_query('DELETE FROM phpbb_kk_antispam_activity');
 	}
 }

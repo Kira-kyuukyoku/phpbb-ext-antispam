@@ -12,7 +12,9 @@ declare(strict_types=1);
 namespace kirakyuukyoku\antispam\captcha;
 
 use kirakyuukyoku\antispam\application\guard_submission;
+use kirakyuukyoku\antispam\application\record_activity;
 use kirakyuukyoku\antispam\application\settings_store;
+use kirakyuukyoku\antispam\domain\activity\activity;
 use kirakyuukyoku\antispam\domain\submission\form_token;
 use kirakyuukyoku\antispam\domain\submission\form_type;
 use kirakyuukyoku\antispam\domain\submission\honeypot_check;
@@ -53,6 +55,7 @@ class altcha extends captcha_abstract
 		private readonly language $language,
 		private readonly challenge_response $challenge_response,
 		private readonly settings_page $settings_page,
+		private readonly record_activity $record_activity,
 		private readonly string $root_path,
 		private readonly string $php_ext,
 	)
@@ -116,6 +119,7 @@ class altcha extends captcha_abstract
 			return false;
 		}
 
+		$this->record_activity->execute($this->form(), activity::FormShown);
 		$key = $this->settings_store->load()->key;
 		$this->template->assign_vars([
 			'ALTCHA_HONEYPOT' => honeypot_check::field_name($key),
@@ -159,7 +163,7 @@ class altcha extends captcha_abstract
 	 */
 	public function execute()
 	{
-		$this->challenge_response->create()->send();
+		$this->challenge_response->create($this->form())->send();
 	}
 
 	/**
@@ -225,7 +229,7 @@ class altcha extends captcha_abstract
 			verdict::TokenExpired => 'ALTCHA_FORM_EXPIRED',
 			verdict::TooFast => 'ALTCHA_TOO_FAST',
 			verdict::Throttled => 'ALTCHA_THROTTLED',
-			verdict::ProofRefused => 'ALTCHA_PROOF_REFUSED',
+			verdict::ProofMissing, verdict::ProofRefused => 'ALTCHA_PROOF_REFUSED',
 			default => 'ALTCHA_FORM_INVALID',
 		};
 	}

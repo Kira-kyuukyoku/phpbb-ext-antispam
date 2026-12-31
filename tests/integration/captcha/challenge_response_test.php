@@ -4,17 +4,19 @@ namespace kirakyuukyoku\antispam\tests\integration\captcha;
 
 use kirakyuukyoku\antispam\application\issue_challenge;
 use kirakyuukyoku\antispam\captcha\challenge_response;
+use kirakyuukyoku\antispam\domain\submission\form_type;
 use kirakyuukyoku\antispam\domain\throttle\throttle;
 use kirakyuukyoku\antispam\infrastructure\altcha\pbkdf2_proof_of_work;
 use kirakyuukyoku\antispam\infrastructure\config\config_settings_store;
 use kirakyuukyoku\antispam\infrastructure\database\bucket_table;
 use kirakyuukyoku\antispam\tests\integration\extension_database_test_case;
+use kirakyuukyoku\antispam\tests\integration\recorded_activity;
 
 class challenge_response_test extends extension_database_test_case
 {
 	public function test_the_challenge_is_fresh_json()
 	{
-		$response = $this->response()->create();
+		$response = $this->response()->create(form_type::Registration);
 
 		$this->assertSame(200, $response->getStatusCode());
 		$this->assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
@@ -27,10 +29,10 @@ class challenge_response_test extends extension_database_test_case
 	{
 		for ($i = 0; $i < 10; $i++)
 		{
-			$this->assertSame(200, $this->response()->create()->getStatusCode());
+			$this->assertSame(200, $this->response()->create(form_type::Registration)->getStatusCode());
 		}
 
-		$this->assertSame(429, $this->response()->create()->getStatusCode());
+		$this->assertSame(429, $this->response()->create(form_type::Registration)->getStatusCode());
 	}
 
 	private function response(): challenge_response
@@ -48,6 +50,6 @@ class challenge_response_test extends extension_database_test_case
 		]));
 		$throttle = new throttle(new bucket_table($this->db, 'phpbb_kk_antispam_bucket'));
 
-		return new challenge_response(new issue_challenge(new pbkdf2_proof_of_work(), $throttle, $settings_store), $user);
+		return new challenge_response(new issue_challenge(new pbkdf2_proof_of_work(), $throttle, $settings_store, (new recorded_activity())->recorder()), $user);
 	}
 }
