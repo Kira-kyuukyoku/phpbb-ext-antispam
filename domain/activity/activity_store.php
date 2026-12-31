@@ -25,4 +25,6 @@ interface activity_store
 	public function since(day $day): array;
 
 	public function purge_before(day $day): void;
+
+	public function clear(): void;
 }

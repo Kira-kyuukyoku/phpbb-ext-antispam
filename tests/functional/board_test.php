@@ -187,6 +187,21 @@ class board_test extends \phpbb_functional_test_case
 		$this->assertSame(0, $today('honeypot_filled'));
 	}
 
+	/** @depends test_the_settings_page_shows_what_happened_on_the_forms */
+	public function test_the_counters_are_cleared_only_once_confirmed()
+	{
+		$this->settings_form();
+		$question = self::submit(self::$client->getCrawler()->selectButton('altcha_clear_activity')->form());
+		$this->assertStringContainsString($this->lang('ACP_ALTCHA_CLEAR_ACTIVITY_CONFIRM'), $question->text());
+		$this->assertGreaterThan(0, $this->counted());
+
+		$answer = self::submit($question->selectButton('confirm')->form());
+
+		$this->assertStringContainsString($this->lang('ACP_ALTCHA_ACTIVITY_CLEARED'), $answer->filter('.successbox')->text());
+		$this->assertSame(0, $this->counted());
+		$this->assertSame('240', $this->config('kk_antispam_lifetime'), 'The settings are kept.');
+	}
+
 	/** @depends test_the_administrator_can_select_altcha */
 	public function test_the_board_still_works_when_only_the_files_were_updated()
 	{
@@ -344,6 +359,16 @@ class board_test extends \phpbb_functional_test_case
 			self::request('GET', 'ucp.php?mode=logout&sid=' . $this->sid, [], false);
 			$this->sid = '';
 		}
+	}
+
+	private function counted(): int
+	{
+		$db = $this->get_db();
+		$result = $db->sql_query('SELECT COUNT(*) AS total FROM phpbb_kk_antispam_activity');
+		$total = (int) $db->sql_fetchfield('total');
+		$db->sql_freeresult($result);
+
+		return $total;
 	}
 
 	private function config(string $name): ?string

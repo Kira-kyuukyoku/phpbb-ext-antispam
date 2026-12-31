@@ -72,6 +72,11 @@ final readonly class activity_table implements activity_store
 		$this->tolerant_query('DELETE FROM ' . $this->table . " WHERE activity_day < '" . $this->db->sql_escape($day->date) . "'");
 	}
 
+	public function clear(): void
+	{
+		$this->tolerant_query('DELETE FROM ' . $this->table);
+	}
+
 	/** @param array<string, string> $key */
 	private function add_one(array $key): bool
 	{

@@ -3,6 +3,7 @@
 namespace kirakyuukyoku\antispam\tests\integration\captcha;
 
 use kirakyuukyoku\antispam\application\calendar;
+use kirakyuukyoku\antispam\application\clear_activity;
 use kirakyuukyoku\antispam\application\report_activity;
 use kirakyuukyoku\antispam\captcha\activity_panel;
 use kirakyuukyoku\antispam\domain\activity\activity;
@@ -84,6 +85,6 @@ class activity_panel_test extends \phpbb_test_case
 		$language = english::language();
 		$language->add_lang('acp', 'kirakyuukyoku/antispam');
 
-		(new activity_panel(new report_activity($store, $calendar), $template, $language))->show();
+		(new activity_panel(new report_activity($store, $calendar), new clear_activity($store), new \phpbb_mock_request(), $template, $language))->display('');
 	}
 }

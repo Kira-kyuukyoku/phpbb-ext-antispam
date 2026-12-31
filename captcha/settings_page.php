@@ -52,7 +52,7 @@ class settings_page
 			$this->save($module->u_action);
 		}
 
-		$this->activity_panel->show();
+		$this->activity_panel->display($module->u_action);
 		$this->show($this->settings_store->load(), $module->u_action);
 	}
 

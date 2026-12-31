@@ -37,6 +37,11 @@ final class in_memory_activity_store implements activity_store
 		$this->counts = $this->since($day);
 	}
 
+	public function clear(): void
+	{
+		$this->counts = [];
+	}
+
 	/** @return list<array{form_type, activity}> */
 	public function recorded(): array
 	{

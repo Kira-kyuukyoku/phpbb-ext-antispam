@@ -38,11 +38,23 @@ class activity_table_test extends extension_database_test_case
 		$this->assertEquals([new daily_count(new day('2026-10-02'), form_type::Login, activity::Accepted, 1)], $table->since(new day('2026-01-01')));
 	}
 
+	public function test_everything_can_be_cleared()
+	{
+		$table = $this->table();
+		$table->increment(new day('2026-12-30'), form_type::Login, activity::Accepted);
+		$table->increment(new day('2026-12-31'), form_type::Post, activity::TooFast);
+
+		$table->clear();
+
+		$this->assertSame([], $table->since(new day('2026-01-01')));
+	}
+
 	public function test_a_missing_table_stops_neither_the_visitor_nor_the_cron()
 	{
 		$table = new activity_table($this->db, 'phpbb_not_created_yet');
 		$table->increment(new day('2026-12-31'), form_type::Login, activity::Accepted);
 		$table->purge_before(new day('2026-12-31'));
+		$table->clear();
 
 		$this->expectException(activity_unavailable::class);
 		$table->since(new day('2026-12-31'));

@@ -38,4 +38,8 @@ class recorded_activity implements activity_store, calendar
 	public function purge_before(day $day): void
 	{
 	}
+
+	public function clear(): void
+	{
+	}
 }

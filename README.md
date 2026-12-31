@@ -25,6 +25,8 @@ The settings page shows what happened on each form today, over 7 days and over 3
 - forms displayed but no calculation requested: robots without JavaScript, visitors who left at once, or a widget that does not work;
 - many "too many attempts": an insistent robot, or a proxy that hides the visitors' addresses.
 
+A button resets the counters, for example once a problem is fixed. Otherwise, each day is erased after 90 days.
+
 ## Requirements
 
 - phpBB 3.3, PHP 8.4 or later

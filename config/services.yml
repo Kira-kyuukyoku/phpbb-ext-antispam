@@ -44,6 +44,8 @@ services:
         class: kirakyuukyoku\antispam\captcha\activity_panel
         arguments:
             - '@kirakyuukyoku.antispam.report_activity'
+            - '@kirakyuukyoku.antispam.clear_activity'
+            - '@request'
             - '@template'
             - '@language'
 
@@ -125,6 +127,11 @@ services:
         arguments:
             - '@kirakyuukyoku.antispam.activity_store'
             - '@kirakyuukyoku.antispam.calendar'
+
+    kirakyuukyoku.antispam.clear_activity:
+        class: kirakyuukyoku\antispam\application\clear_activity
+        arguments:
+            - '@kirakyuukyoku.antispam.activity_store'
 
     kirakyuukyoku.antispam.report_activity:
         class: kirakyuukyoku\antispam\application\report_activity

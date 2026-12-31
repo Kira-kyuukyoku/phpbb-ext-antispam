@@ -38,6 +38,13 @@
 </tbody>
 </table>
 {% endfor %}
+<form method="post" action="{{ U_ACTION }}">
+	<p class="submit-buttons">
+		<input type="hidden" name="select_captcha" value="kirakyuukyoku.antispam.captcha">
+		<input type="hidden" name="configure" value="1">
+		<input class="button2" type="submit" name="altcha_clear_activity" value="{{ lang('ACP_ALTCHA_CLEAR_ACTIVITY') }}">
+	</p>
+</form>
 {% endif %}
 
 <form id="acp_altcha" method="post" action="{{ U_ACTION }}">
