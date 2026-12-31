@@ -201,6 +201,45 @@ class board_test extends \phpbb_functional_test_case
 	}
 
 	/** @depends test_the_administrator_can_select_altcha */
+	public function test_an_update_leaves_the_board_protected()
+	{
+		$this->disable_ext('kirakyuukyoku/antispam');
+		$this->assertStringStartsWith('core.captcha.plugins.', $this->config('captcha_plugin'));
+
+		$this->install_ext('kirakyuukyoku/antispam');
+
+		$this->assertSame(self::CAPTCHA, $this->config('captcha_plugin'));
+		$this->assertCount(1, $this->registration_page()->filter('altcha-widget'));
+	}
+
+	/** @depends test_an_update_leaves_the_board_protected */
+	public function test_a_captcha_chosen_while_the_extension_was_disabled_is_kept()
+	{
+		$this->disable_ext('kirakyuukyoku/antispam');
+		$this->set_config('captcha_plugin', 'core.captcha.plugins.qa');
+
+		$this->install_ext('kirakyuukyoku/antispam');
+		$chosen = $this->config('captcha_plugin');
+		$this->set_config('captcha_plugin', self::CAPTCHA);
+
+		$this->assertSame('core.captcha.plugins.qa', $chosen);
+	}
+
+	/** @depends test_an_update_leaves_the_board_protected */
+	public function test_an_extension_that_was_not_selected_is_not_selected_by_an_update()
+	{
+		$image_captcha = extension_loaded('gd') ? 'core.captcha.plugins.gd' : 'core.captcha.plugins.nogd';
+		$this->set_config('captcha_plugin', $image_captcha);
+		$this->disable_ext('kirakyuukyoku/antispam');
+
+		$this->install_ext('kirakyuukyoku/antispam');
+		$chosen = $this->config('captcha_plugin');
+		$this->set_config('captcha_plugin', self::CAPTCHA);
+
+		$this->assertSame($image_captcha, $chosen);
+	}
+
+	/** @depends test_the_administrator_can_select_altcha */
 	public function test_registration_survives_the_extension_being_disabled_then_deleted()
 	{
 		$this->disable_ext('kirakyuukyoku/antispam');
@@ -213,6 +252,7 @@ class board_test extends \phpbb_functional_test_case
 		$this->delete_ext_data('kirakyuukyoku/antispam');
 
 		$this->assertNull($this->config('kk_antispam_key'));
+		$this->assertNull($this->config('kk_antispam_replaced_by'));
 		$tools = (new \phpbb\db\tools\factory())->get($this->get_db());
 		$this->assertFalse($tools->sql_table_exists('phpbb_kk_antispam_used'));
 		$this->assertFalse($tools->sql_table_exists('phpbb_kk_antispam_bucket'));

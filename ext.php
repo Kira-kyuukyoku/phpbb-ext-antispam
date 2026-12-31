@@ -16,6 +16,9 @@ class ext extends \phpbb\extension\base
 {
 	const CAPTCHA = 'kirakyuukyoku.antispam.captcha';
 
+	/** The captcha chosen by disable_step(), or an empty string. */
+	const REPLACED_BY = 'kk_antispam_replaced_by';
+
 	/**
 	 * @return bool|array<int, string> true, or the reasons why the extension cannot be enabled
 	 */
@@ -43,6 +46,30 @@ class ext extends \phpbb\extension\base
 	}
 
 	/**
+	 * An update disables then enables the extension: without this, the board would stay on the image captcha.
+	 *
+	 * @param mixed $old_state
+	 * @return mixed
+	 */
+	public function enable_step($old_state)
+	{
+		$state = parent::enable_step($old_state);
+		if ($this->migrator->finished())
+		{
+			/** @var \phpbb\config\config $config */
+			$config = $this->container->get('config');
+			// Another captcha chosen in the meantime is kept.
+			if ($config[self::REPLACED_BY] !== '' && $config[self::REPLACED_BY] === $config['captcha_plugin'])
+			{
+				$config->set('captcha_plugin', self::CAPTCHA);
+			}
+			$config->set(self::REPLACED_BY, '');
+		}
+
+		return $state;
+	}
+
+	/**
 	 * phpBB cannot display the registration form while the selected captcha is missing.
 	 *
 	 * @param mixed $old_state
@@ -54,7 +81,9 @@ class ext extends \phpbb\extension\base
 		$config = $this->container->get('config');
 		if ($config['captcha_plugin'] === self::CAPTCHA)
 		{
-			$config->set('captcha_plugin', extension_loaded('gd') ? 'core.captcha.plugins.gd' : 'core.captcha.plugins.nogd');
+			$replacement = extension_loaded('gd') ? 'core.captcha.plugins.gd' : 'core.captcha.plugins.nogd';
+			$config->set('captcha_plugin', $replacement);
+			$config->set(self::REPLACED_BY, $replacement);
 		}
 
 		return parent::disable_step($old_state);

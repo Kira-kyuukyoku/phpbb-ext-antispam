@@ -42,8 +42,7 @@ Disabling the extension selects phpBB's image captcha again, so that registratio
 
 ### Updating
 
-1. Disable the extension, replace its files, enable it again: phpBB only updates the tables at that moment.
-2. Select **Anti-Spam Guard (with ALTCHA)** again in *Spambot countermeasures*: disabling the extension selected the image captcha. Your settings are kept, as long as you do not click *Delete data*.
+Disable the extension, replace its files, enable it again: phpBB only updates the tables at that moment. The image captcha protects the board in between, then Anti-Spam Guard is selected again, unless you chose another captcha. Your settings are kept, as long as you do not click *Delete data*.
 
 ### Recommended phpBB settings
 

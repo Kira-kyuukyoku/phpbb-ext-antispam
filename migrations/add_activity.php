@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace kirakyuukyoku\antispam\migrations;
 
+use kirakyuukyoku\antispam\ext;
 use phpbb\db\migration\migration;
 
 class add_activity extends migration
@@ -40,6 +41,11 @@ class add_activity extends migration
 				],
 			],
 		];
+	}
+
+	public function update_data()
+	{
+		return [['config.add', [ext::REPLACED_BY, '']]];
 	}
 
 	public function revert_schema()
