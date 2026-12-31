@@ -19,10 +19,11 @@ It stops automated registrations. It does not stop a human paid to post spam: co
 
 ### Activity
 
-The settings page shows what happened on each form today, over 7 days and over 30 days: forms displayed, calculations requested, checks passed, and refusals by reason. It tells a board that nobody visits from a board that blocks everyone:
+The settings page shows what happened on each form today, over 7 days and over 30 days: forms displayed, calculations requested, checks passed, accounts created, and refusals by reason. It tells a board that nobody visits from a board that blocks everyone:
 
 - no form displayed: nobody came;
 - forms displayed but no calculation requested: robots without JavaScript, visitors who left at once, or a widget that does not work;
+- many checks passed but few accounts created: phpBB refuses the rest, for a name already taken or a password too short;
 - many "too many attempts": an insistent robot, or a proxy that hides the visitors' addresses.
 
 A button resets the counters, for example once a problem is fixed. Otherwise, each day is erased after 90 days.

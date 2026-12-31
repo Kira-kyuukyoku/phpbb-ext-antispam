@@ -50,12 +50,12 @@ class activity_panel_test extends \phpbb_test_case
 		$this->assertSame(['Registration', 'Reports'], array_column($this->blocks['altcha_form'], 'LABEL'));
 	}
 
-	public function test_disposable_addresses_are_only_counted_at_registration()
+	public function test_accounts_and_disposable_addresses_are_only_counted_at_registration()
 	{
 		$this->show([new daily_count(new day('2026-12-31'), form_type::Login, activity::FormShown, 1)]);
 
 		$names = array_count_values(array_column($this->blocks['altcha_form.line'], 'NAME'));
-		$this->assertSame([1, 2], [$names['disposable_email'], $names['accepted']]);
+		$this->assertSame([1, 1, 2], [$names['disposable_email'], $names['account_created'], $names['accepted']]);
 	}
 
 	public function test_the_administrator_is_told_when_nothing_can_be_counted()

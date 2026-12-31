@@ -182,6 +182,7 @@ class board_test extends \phpbb_functional_test_case
 		$this->assertGreaterThan(0, $today('form_shown'));
 		$this->assertGreaterThan(0, $today('challenge_issued'));
 		$this->assertSame(1, $today('accepted'));
+		$this->assertSame(1, $today('account_created'));
 		$this->assertSame(1, $today('too_fast'));
 		$this->assertSame(self::$refused_together, $today('proof_refused'), 'Simultaneous refusals are all counted.');
 		$this->assertSame(0, $today('honeypot_filled'));

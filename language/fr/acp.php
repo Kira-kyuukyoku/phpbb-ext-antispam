@@ -33,6 +33,7 @@ $lang = array_merge($lang, [
 	'ACP_ALTCHA_ACTIVITY_FORM_SHOWN' => 'Formulaire affiché',
 	'ACP_ALTCHA_ACTIVITY_CHALLENGE_ISSUED' => 'Calcul demandé : le visiteur commence à remplir le formulaire',
 	'ACP_ALTCHA_ACTIVITY_ACCEPTED' => 'Contrôle réussi',
+	'ACP_ALTCHA_ACTIVITY_ACCOUNT_CREATED' => 'Compte créé',
 	'ACP_ALTCHA_ACTIVITY_PROOF_MISSING' => 'Refusé : aucun calcul envoyé',
 	'ACP_ALTCHA_ACTIVITY_PROOF_REFUSED' => 'Refusé : calcul faux, expiré ou déjà utilisé',
 	'ACP_ALTCHA_ACTIVITY_FORM_INVALID' => 'Refusé : formulaire falsifié ou ouvert trop longtemps',

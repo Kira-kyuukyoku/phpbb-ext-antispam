@@ -26,6 +26,7 @@ use phpbb\template\template;
 class activity_panel
 {
 	private const string CLEAR = 'altcha_clear_activity';
+	private const array REGISTRATION_ONLY = [activity::AccountCreated, activity::DisposableEmail];
 
 	public function __construct(
 		private readonly report_activity $report_activity,
@@ -94,7 +95,7 @@ class activity_panel
 		]);
 		foreach (activity::cases() as $activity)
 		{
-			if ($activity === activity::DisposableEmail && $form !== form_type::Registration)
+			if ($form !== form_type::Registration && in_array($activity, self::REGISTRATION_ONLY, true))
 			{
 				continue;
 			}

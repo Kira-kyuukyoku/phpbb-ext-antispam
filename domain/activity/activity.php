@@ -19,6 +19,7 @@ enum activity: string
 	case FormShown = 'form_shown';
 	case ChallengeIssued = 'challenge_issued';
 	case Accepted = 'accepted';
+	case AccountCreated = 'account_created';
 	case ProofMissing = 'proof_missing';
 	case ProofRefused = 'proof_refused';
 	case FormInvalid = 'form_invalid';

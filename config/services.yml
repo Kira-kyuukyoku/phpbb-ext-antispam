@@ -70,6 +70,13 @@ services:
         tags:
             - { name: event.listener }
 
+    kirakyuukyoku.antispam.account_listener:
+        class: kirakyuukyoku\antispam\event\account_listener
+        arguments:
+            - '@kirakyuukyoku.antispam.record_activity'
+        tags:
+            - { name: event.listener }
+
     kirakyuukyoku.antispam.single_use_listener:
         class: kirakyuukyoku\antispam\event\single_use_listener
         arguments:
