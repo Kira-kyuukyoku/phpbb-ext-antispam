@@ -1,6 +1,14 @@
 # Anti-Spam Guard (with ALTCHA)
 
+![Tests](https://github.com/Kira-kyuukyoku/phpbb-ext-antispam/actions/workflows/tests.yml/badge.svg?branch=main)
+![phpBB](https://img.shields.io/badge/phpBB-3.3-105289)
+![PHP](https://img.shields.io/badge/PHP-8.4%2B-777BB4?logo=php&logoColor=white)
+![PHPStan](https://img.shields.io/badge/PHPStan-level_10-1099A8)
+![License](https://img.shields.io/badge/license-GPL--2.0--only-green)
+
 An extension that protects the forms of a phpBB 3.3 board against spam. It uses [ALTCHA](https://altcha.org/): the visitor's browser solves a small calculation in the background. No puzzle, no third-party service, no tracking.
+
+![The registration form, with the calculation done](docs/screenshots/registration.png)
 
 Independent extension, not affiliated with ALTCHA or phpBB.
 
@@ -19,6 +27,8 @@ It stops automated registrations. It does not stop a human paid to post spam: co
 
 ### Activity
 
+![The activity of the registration form](docs/screenshots/activity.png)
+
 The settings page shows what happened on each form today, over 7 days and over 30 days: forms displayed, calculations requested, checks passed, accounts created, and refusals by reason. It tells a board that nobody visits from a board that blocks everyone:
 
 - no form displayed: nobody came;
@@ -36,7 +46,7 @@ A button resets the counters, for example once a problem is fixed. Otherwise, ea
 
 ## Installation
 
-1. Download the release archive and extract it into `ext/`, to get `ext/kirakyuukyoku/antispam/`. A plain copy of the repository lacks the `vendor/` directory: run `composer install --no-dev` in it.
+1. Download the archive from the [releases page](../../releases) and extract it into `ext/`, to get `ext/kirakyuukyoku/antispam/`. A plain copy of the repository lacks the `vendor/` directory: run `composer install --no-dev` in it.
 2. *Customise → Manage extensions → Anti-Spam Guard (with ALTCHA) → Enable*.
 3. *General → Spambot countermeasures*: select **Anti-Spam Guard (with ALTCHA)**, submit. **Configure** opens its settings.
 4. Open the registration form in a private window and check that the box gets ticked.
@@ -84,4 +94,6 @@ make epv          # builds the archive and runs phpBB's pre-validator
 
 ## Licence
 
-[GPL-2.0-only](license.txt). Bundled: the [ALTCHA widget](https://github.com/altcha-org/altcha) and [PHP library](https://github.com/altcha-org/altcha-lib-php) (MIT), the [disposable e-mail domains](https://github.com/disposable-email-domains/disposable-email-domains) list (CC0 1.0).
+Created by [Kira-kyuukyoku](https://www.nekoro.fr), under the [GPL-2.0-only](license.txt) license.
+
+Bundled: the [ALTCHA widget](https://github.com/altcha-org/altcha) and [PHP library](https://github.com/altcha-org/altcha-lib-php) (MIT), the [disposable e-mail domains](https://github.com/disposable-email-domains/disposable-email-domains) list (CC0 1.0).

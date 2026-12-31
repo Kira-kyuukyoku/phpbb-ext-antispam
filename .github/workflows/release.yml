@@ -1,0 +1,26 @@
+name: Release
+# Attaches the archive to install to each version: git tag v1.0.0 && git push origin v1.0.0
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    name: Archive
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: zip
+          coverage: none
+      - name: The tag matches the version of the extension
+        run: test "$(jq -r .version composer.json)" = "${GITHUB_REF_NAME#v}"
+      - run: sh dev/build_zip.sh
+      - run: gh release create "$GITHUB_REF_NAME" .cache/build/*.zip --verify-tag --notes "$(sed '1,/^## /d;/^## /,$d' CHANGELOG.md)"
+        env:
+          GH_TOKEN: ${{ github.token }}

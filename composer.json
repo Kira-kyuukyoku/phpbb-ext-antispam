@@ -3,8 +3,8 @@
 	"type": "phpbb-extension",
 	"description": "Self-hosted ALTCHA proof-of-work CAPTCHA for phpBB, without any third-party service.",
 	"homepage": "https://github.com/Kira-kyuukyoku/phpbb-ext-antispam",
-	"version": "1.0.0-dev",
-	"time": "2026-12-26",
+	"version": "1.0.0",
+	"time": "2026-12-31",
 	"keywords": ["phpbb", "extension", "captcha", "altcha", "anti-spam", "privacy", "gdpr"],
 	"license": "GPL-2.0-only",
 	"authors": [
